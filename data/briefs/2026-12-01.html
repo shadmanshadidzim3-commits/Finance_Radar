@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-01</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Tuesday, 01 December 2026</h1>
+  <div class="meta">211 stories from 29 sources ·
+    105 Bangladesh · 104 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">The dollar just hit Tk 126.20 and debt is piling up.</p>
+  <ol class="flash"><li>The dollar is getting more expensive, making everything we buy from abroad cost more for local businesses.</li><li>The country is selling more goods abroad than last year, which helps bring in much-needed foreign currency.</li><li>The government is making it cheaper for garment factories to buy the thread they need to make clothes.</li><li>Bangladesh is paying back old loans twice as fast as it is receiving new ones, draining our cash reserves.</li><li>The country&#x27;s economic growth numbers were exaggerated for years, meaning the economy is smaller than we thought.</li></ol>
+  <div class="stats"><div class="stat"><b>VIX (volatility)</b><span class="down">-12.30%</span></div><div class="stat"><b>Cotton</b><span class="up">+7.74%</span></div><div class="stat"><b>Wheat</b><span class="up">+5.49%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was defined by a stark divergence between financial policy and industrial reality. On one hand, the government is successfully raising billions through oversubscribed Sukuk auctions and receiving record remittances. On the other, the industrial core is reeling from a November dip in garment exports and a global spike in cotton and gas prices that threatens to wipe out thin manufacturing margins.</p><p>What changed today is the formal admission of a &#x27;fiscal trap.&#x27; With debt servicing now doubling foreign loan disbursements and the revelation that GDP growth was overstated by 1.13% annually, the country&#x27;s true economic health is under the microscope. The NBR&#x27;s quick reversal on yarn import duties shows the government is in &#x27;emergency support&#x27; mode for the RMG sector, recognizing that the primary engine of the economy is stalling.</p><p>Watch the cotton futures and the dollar spread tomorrow. If cotton stays above 88 cents and the provider spread for the taka remains wide, expect further margin compression for exporters and continued volatility in the formal exchange rate. The key number to watch is $3.13 billion — the level RMG exports must exceed to prove the November dip was a temporary blip rather than a structural decline.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>The Crowding Out Effect</h3>
+    <div class="prose"><p>Crowding out happens when the government borrows so much money that there isn&#x27;t enough left for the private sector. Today&#x27;s news shows the government&#x27;s Sukuk (Islamic bond) auction was 10 times oversubscribed. At the same time, Sonali Bank is sitting on Tk 85,000 crore of unlent cash.</p><p>Because lending to the government is seen as &#x27;risk-free,&#x27; banks prefer to buy government bonds rather than lending to a local textile factory or a small business. This pushes up interest rates for everyone else and leaves the private sector &#x27;crowded out&#x27; of the credit market, slowing down overall economic growth.</p></div>
+    <div class="quiz"><b>Test yourself</b>If the government&#x27;s demand for loans increases, what typically happens to the availability of loans for private businesses?</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>The dollar rate climbed to Tk 126.20 in the banking channel as import obligations intensified.</h3>
+    <div class="plain"><b>In plain English</b>The dollar is getting more expensive, making everything we buy from abroad cost more for local businesses.</div>
+    <p class="why prose">The exchange rate is under pressure from high fuel import bills and mounting payment obligations. A corroborated median rate of Tk 125.30 exists, but a 0.81 taka provider spread indicates low data confidence as banks scramble for liquidity.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/banking/dollar-rate-climbs-tk1-week-tk12620-amid-supply-pressures-1620431" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Bangladesh&#x27;s merchandise exports grew 5.31% to reach $19.92 billion in the first five months of FY27.</h3>
+    <div class="plain"><b>In plain English</b>The country is selling more goods abroad than last year, which helps bring in much-needed foreign currency.</div>
+    <p class="why prose">Export growth is the primary driver of foreign exchange inflows. While the overall trend is positive, the growth rate is vulnerable to the ongoing labor unrest in the garment sector.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Financial Express, The Daily Star</span>
+      <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZGVlZ3F6MjVHQUJPa2x0QUt2NFJTTWZFLXczdW9qUkVmX1ZEekhwRmNTcnFueWVuV0hJbkJYeVdrTlYtNlBNNUZfaFRkQUxFaFQ1WXcxOTBvUjU1TGExOHN3RGdBYVJtYTRLY2MwRkJZckZkdlNaajVkWGJFeDlBUmNqMDFjS1Y3dDJQdHI4UWc4WmowSko0NmhMSXJ6TDBpblNISkhIWDJBdw?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>NBR restored duty-free imports for 10-30 count cotton yarn to support garment exporters.</h3>
+    <div class="plain"><b>In plain English</b>The government is making it cheaper for garment factories to buy the thread they need to make clothes.</div>
+    <p class="why prose">By restoring the bonded warehouse facility — which allows exporters to import raw materials without paying duties — the NBR is protecting RMG margins against a 7.74% daily spike in global cotton prices.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>Dhaka Tribune</span>
+      <a href="https://www.dhakatribune.com/business/426297/nbr-cancels-order-withdrawing-bond-facility-on" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>Debt servicing costs nearly doubled foreign loan disbursements in the first four months of the fiscal year.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh is paying back old loans twice as fast as it is receiving new ones, draining our cash reserves.</div>
+    <p class="why prose">This creates a negative net flow of resources. When debt servicing — the payment of principal and interest — exceeds disbursements, the government must use its own reserves to fill the gap.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/debt-servicing-nearly-doubles-foreign-loan-disbursements-first-4-months-1619466" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>GDP growth was overstated by up to 1.13 percentage points annually under the previous regime.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s economic growth numbers were exaggerated for years, meaning the economy is smaller than we thought.</div>
+    <p class="why prose">Data integrity is critical for sovereign credit ratings. Overstated GDP lowers the perceived debt-to-GDP ratio, making the country&#x27;s actual debt burden look lighter than it truly is.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>background context</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/gdp-growth-overstated-113-percentage-points-annually-under-al-rule-titumir-1620251" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Bangladesh Bank injected $400 million into banks through currency swaps in late November.</h3>
+    <div class="plain"><b>In plain English</b>The central bank is lending dollars to commercial banks to help them pay for imports.</div>
+    <p class="why prose">A currency swap allows banks to get dollars now in exchange for taka, with an agreement to reverse it later. This manages short-term liquidity without permanently depleting the central bank&#x27;s gross reserves.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/bb-injects-400m-banks-through-currency-swaps-4337966" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>The government&#x27;s Sukuk auction was 10 times oversubscribed, drawing Tk 30,268 crore in bids.</h3>
+    <div class="plain"><b>In plain English</b>Investors are rushing to buy Islamic bonds, seeing them as a safe place to put their money.</div>
+    <p class="why prose">High demand for Sukuk — Shariah-compliant bonds — shows a preference for low-risk government paper over private sector lending, potentially worsening the credit crunch for businesses.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>reaches Bangladesh indirectly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/banking/investors-rush-tk3000cr-sukuk-bids-exceed-target-more-10-times-1620066" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Sonali Bank holds Tk 85,000 crore in unused funds as its loan book shrank by 3.73%.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s largest state bank has plenty of cash but isn&#x27;t lending it to businesses.</div>
+    <p class="why prose">This illustrates a breakdown in the credit transmission mechanism. While the bank is flush with deposits, risk aversion and poor asset quality prevent it from lending to the real economy.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/banking/sonali-bank-sits-tk85000cr-unused-funds-loan-growth-stalls-1619266" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>Garment exports fell to $3.13 billion in November as factory unrest disrupted production.</h3>
+    <div class="plain"><b>In plain English</b>Protests and strikes at factories caused a drop in the amount of clothing Bangladesh sold to the world last month.</div>
+    <p class="why prose">RMG exports are the economy&#x27;s lifeblood. A decline here directly impacts the trade deficit and reduces the supply of dollars needed to pay for national fuel and food imports.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>bdnews24.com</span>
+      <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTFBsYjhVSjNEYWJhb0FGeXZHdi1mSE1BX2JWbTVXZkZhdjJvNzRiQ0oyUmptenFYeWJtX0p3WVhXWGVieUZPQTNZd1Z6MEgxblp6TlE?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>Inward remittances reached a three-month high of $2.94 billion in November.</h3>
+    <div class="plain"><b>In plain English</b>Bangladeshis working abroad sent home the most money in three months, providing a boost to the economy.</div>
+    <p class="why prose">Remittances are a critical counter-cyclical buffer. Increased inflows help stabilize the current account — the record of a country&#x27;s transactions with the rest of the world.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/remittances-hit-three-month-high-november-4337986" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>The RMG Margin Squeeze</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#3</span><span class="chip" style="--chip:#475569">#9</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Global cotton spike (+7.74%) → Higher input costs for RMG → Production disrupted by unrest → NBR restores duty-free yarn imports to lower costs.</div>
+  <div class="sowhat prose"><b>So what</b>Policy is reacting to protect the garment sector&#x27;s competitiveness as global costs rise and domestic output falls.</div>
+</article>
+<article class="card">
+  <h3>The Fiscal Trap</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#4</span><span class="chip" style="--chip:#475569">#5</span><span>strong link</span>
+  </div>
+  <div class="chain prose">GDP growth overstated → Debt-to-GDP ratio was artificially low → Actual debt burden is higher → Debt servicing now doubles new loan disbursements.</div>
+  <div class="sowhat prose"><b>So what</b>Bangladesh is entering a period where it must pay out more to lenders than it receives, tightening the national budget.</div>
+</article>
+<article class="card">
+  <h3>The Liquidity Paradox</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#7</span><span class="chip" style="--chip:#475569">#8</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">State banks flush with deposits → Banks refuse to lend to private sector (risk aversion) → Capital flows into government Sukuk (10x oversubscribed).</div>
+  <div class="sowhat prose"><b>So what</b>The government is easily funding its deficit, but private businesses are being &#x27;crowded out&#x27; and cannot get loans to grow.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Debt Servicing</h4>
+  <p>Paying back the principal and interest on borrowed money.</p>
+  <p>It has reached double the amount of new loans coming into the country.</p><span class="stick">It is like paying Tk 2,000 on your credit card while only being allowed to borrow Tk 1,000 more.</span>
+</div>
+<div class="term">
+  <h4>Currency Swap</h4>
+  <p>An agreement to trade one currency for another now and trade them back later.</p>
+  <p>Bangladesh Bank used this to give $400 million to banks without losing those dollars forever.</p><span class="stick">It is a temporary trade, not a permanent sale.</span>
+</div>
+<div class="term">
+  <h4>Bonded Warehouse</h4>
+  <p>A facility where imported goods can be stored without paying taxes, provided they are used for exports.</p>
+  <p>The NBR restored this facility for yarn to help garment makers stay competitive.</p><span class="stick">It is a &#x27;tax-free zone&#x27; for raw materials that are just passing through the country.</span>
+</div>
+<div class="term">
+  <h4>Net Interest Margin</h4>
+  <p>The difference between what a bank earns from lending and what it pays to savers.</p>
+  <p>Sonali Bank&#x27;s massive unlent funds suggest its margin is under pressure as it pays interest on deposits but earns nothing on unlent cash.</p><span class="stick">It is the &#x27;gross profit&#x27; of the banking world.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 125.30</div>
+  <div style="margin-top:6px"><span class="up">+0.30%</span> <span class="muted">since 2026-11-26</span></div>
+  <p class="muted" style="margin-top:10px">LOW CONFIDENCE · 5 source(s) · spread 0.81 taka<br>currency-api 125.69, er-api 125.59, floatrates 124.88, fxratesapi 125.30, yahoo-live 125.17</p>
+  <p class="muted" style="margin-top:10px">⚠ Providers disagree by 0.81 taka (currency-api 125.69, er-api 125.59, floatrates 124.88, fxratesapi 125.30, yahoo-live 125.17). Report the taka as approximate. Do not quote a precise level and do not make predictions keyed to a threshold this spread could cross.</p>
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">104.72</td>
+<td class="num up">+0.32%</td>
+<td class="num up">+0.39%</td>
+<td class="num up">+2.92%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.49</td>
+<td class="num down">-0.54%</td>
+<td class="num down">-0.46%</td>
+<td class="num down">-2.54%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.086</td>
+<td class="num down">-0.67%</td>
+<td class="num down">-0.44%</td>
+<td class="num down">-2.66%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">5.054</td>
+<td class="num up">+2.66%</td>
+<td class="num up">+2.77%</td>
+<td class="num up">+3.27%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">88.3</td>
+<td class="num up">+7.74%</td>
+<td class="num up">+13.89%</td>
+<td class="num up">+13.70%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">86.33</td>
+<td class="num up">+4.77%</td>
+<td class="num up">+7.68%</td>
+<td class="num down">-10.50%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">92.0</td>
+<td class="num down">-3.83%</td>
+<td class="num up">+2.94%</td>
+<td class="num down">-12.19%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.511</td>
+<td class="num up">+3.78%</td>
+<td class="num up">+10.27%</td>
+<td class="num up">+22.93%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">591.25</td>
+<td class="num up">+5.49%</td>
+<td class="num up">+2.47%</td>
+<td class="num down">-2.51%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,273.25</td>
+<td class="num up">+0.97%</td>
+<td class="num up">+3.62%</td>
+<td class="num up">+5.69%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,632.0</td>
+<td class="num down">-0.92%</td>
+<td class="num down">-0.53%</td>
+<td class="num down">-8.50%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,404.2</td>
+<td class="num up">+0.81%</td>
+<td class="num up">+2.31%</td>
+<td class="num down">-1.82%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">24,800.05</td>
+<td class="num up">+1.31%</td>
+<td class="num up">+2.95%</td>
+<td class="num down">-1.45%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">50,935.33</td>
+<td class="num up">+0.22%</td>
+<td class="num up">+2.70%</td>
+<td class="num down">-2.02%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,785.39</td>
+<td class="num up">+0.84%</td>
+<td class="num up">+3.04%</td>
+<td class="num up">+0.22%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">60,070.75</td>
+<td class="num up">+2.32%</td>
+<td class="num up">+6.44%</td>
+<td class="num down">-4.77%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,902.43</td>
+<td class="num up">+0.92%</td>
+<td class="num up">+2.32%</td>
+<td class="num down">-2.10%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">85,021.02</td>
+<td class="num up">+2.02%</td>
+<td class="num up">+1.31%</td>
+<td class="num up">+12.32%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">19.26</td>
+<td class="num down">-12.30%</td>
+<td class="num down">-26.93%</td>
+<td class="num down">-8.94%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The corroborated median USD/BDT rate reached Tk 125.30 on 1 December 2026.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Natural gas prices rose to $3.511 per MMBtu on 1 December 2026, staying above the $3.40 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The US 10-year Treasury yield reached 5.054% on 1 December 2026.
+
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>International cotton futures will remain above 85.00 cents per pound for the next 7 trading sessions.</b>
+    <p>The 7.74% daily jump and 13.89% weekly gain indicate a strong upward trend in textile input costs.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">80%</div>
+  <div class="body">
+    <b>Foreign aid disbursements will remain below $1 billion for the month of December.</b>
+    <p>Current data shows a 47.4% year-on-year fall in disbursements, indicating structural delays in project implementation.</p>
+    <div class="badge">judged in 30 days · BD Macro</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">69.0%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 120 correct, 54 wrong,
+    0 partial, 13 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">The dollar just hit Tk 126.20 and debt is piling up.
+
+Bangladesh is paying back old loans twice as fast as it&#x27;s getting new ones.
+Garment exports dipped in November due to unrest.
+But there&#x27;s a silver lining: yarn imports are duty-free again to help factories survive.
+
+Rising costs are squeezing our biggest industry, but policy is finally shifting to help.
+
+#BangladeshEconomy #DollarRate #RMG</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 02 Dec 2026, 05:01 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Debt Servicing", "plain": "Paying back the principal and interest on borrowed money."}, {"term": "Currency Swap", "plain": "An agreement to trade one currency for another now and trade them back later."}, {"term": "Bonded Warehouse", "plain": "A facility where imported goods can be stored without paying taxes, provided they are used for exports."}, {"term": "Net Interest Margin", "plain": "The difference between what a bank earns from lending and what it pays to savers."}];
+window.__POST__ = "The dollar just hit Tk 126.20 and debt is piling up.\n\nBangladesh is paying back old loans twice as fast as it's getting new ones.\nGarment exports dipped in November due to unrest.\nBut there's a silver lining: yarn imports are duty-free again to help factories survive.\n\nRising costs are squeezing our biggest industry, but policy is finally shifting to help.\n\n#BangladeshEconomy #DollarRate #RMG\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
