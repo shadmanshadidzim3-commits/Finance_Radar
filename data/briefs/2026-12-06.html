@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-06</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Sunday, 06 December 2026</h1>
+  <div class="meta">111 stories from 17 sources ·
+    36 Bangladesh · 75 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Government proposes rule change to dodge Tk 11,000 crore bank bailout.</p>
+  <ol class="flash"><li>The government wants to change banking rules so it does not have to spend Tk 11,000 crore bailing out state banks.</li><li>The central bank created a special team to force chronic defaulters to repay their debts and fix broken banks.</li><li>The finance minister says tough choices are coming to tame inflation and save foreign currency, even if economic growth slows down.</li><li>Top researchers expect the economy to grow at 4.4% next year, lower than government hopes but higher than IMF predictions.</li><li>Garment factories are running normally again, but owners are still fighting over who pays for emergency air freight and discounts.</li></ol>
+  <div class="stats"><div class="stat"><b>VIX (volatility)</b><span class="up">+17.39%</span></div><div class="stat"><b>Wheat</b><span class="up">+4.10%</span></div><div class="stat"><b>Nikkei 225</b><span class="down">-2.70%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was characterized by defensive policy posturing in Dhaka as the government chose accounting relief over fiscal expenditure. Confronted with an Tk 11,098 crore capital shortfall in three state-owned banks, the Finance Ministry proposed regulatory forbearance to sidestep an immediate taxpayer bailout. Meanwhile, the Finance Minister explicitly warned that unpopular stabilization policies must take priority over economic growth, signaling that tight liquidity and spending restraint will govern the near term.</p><p>What changed versus earlier sessions is the formal alignment of growth expectations with macroeconomic stress. While previous government statements leaned toward optimistic 6.5% GDP expansion targets, BIDS pegged FY27 growth at a grounded 4.4%. This acknowledgment follows the recent revelation of historical GDP overstatements and coincides with apparel exporters absorbing severe freight penalties and buyer discounts to deliver delayed shipments.</p><p>Looking ahead, watch the pricing discipline in imported energy and agricultural commodities. The single decisive indicator to monitor is whether international cotton futures break above 88.00 cents per pound or retreat, which will dictate whether Bangladeshi garment mills face outright cash losses on winter order books.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Regulatory forbearance versus balance sheet recapitalization</h3>
+    <div class="prose"><p>Alternatively, they can grant regulatory forbearance, temporarily bending accounting rules so the bank appears compliant without spending public money. In today&#x27;s news, Bangladesh&#x27;s Finance Ministry proposed changing capital rules to avoid paying Tk 11,098 crore into three state lenders. While forbearance protects the national budget in the short term, it leaves structural insolvency unresolved. The bank remains unable to lend aggressively, dragging down economic growth.</p><p>Alternatively, they can grant regulatory forbearance, temporarily bending accounting rules so the bank appears compliant without spending public money. In today&#x27;s news, Bangladesh&#x27;s Finance Ministry proposed changing capital rules to avoid paying Tk 11,098 crore into three state lenders. While forbearance protects the national budget in the short term, it leaves structural insolvency unresolved.</p></div>
+    <div class="quiz"><b>Test yourself</b>Why might a finance ministry prefer regulatory forbearance over an immediate cash recapitalization during an economic slowdown?</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Finance Ministry proposes regulatory changes to avoid an Tk 11,098 crore capital injection into three state banks.</h3>
+    <div class="plain"><b>In plain English</b>The government wants to change banking rules so it does not have to spend Tk 11,000 crore bailing out state banks.</div>
+    <p class="why prose">According to The Daily Star, the ministry is seeking regulatory forbearance — a temporary pause or relaxation of banking rules by the supervisor. The move aims to protect the fiscal deficit, which is the total amount the government must borrow when spending exceeds revenue. However, relaxing capital adequacy requirements leaves state lenders vulnerable to insolvency if non-performing loans keep rising.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>thedailystar.net</span>
+      <a href="https://www.thedailystar.net/business/news/govt-proposes-rule-change-avert-tk-11098-crore-capital-injection-4354131" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Bangladesh Bank forms a seven-member council to accelerate non-performing loan recovery and manage the banking crisis.</h3>
+    <div class="plain"><b>In plain English</b>The central bank created a special team to force chronic defaulters to repay their debts and fix broken banks.</div>
+    <p class="why prose">According to The Daily Star, the council will target non-performing loans — loans where borrowers have stopped making interest or principal repayments for over 90 days. Rapid recovery of bad loans is needed to replenish bank liquidity, which is the readily available cash lenders use to honor customer withdrawals and extend new credit. If the council relies solely on administrative orders without legal reform, default recovery will remain stalled.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>thedailystar.net</span>
+      <a href="https://www.thedailystar.net/business/economy/banks/news/bangladesh-bank-forms-7-member-council-tackle-banking-crisis-4353676" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Finance Minister warns that painful economic stabilization measures must take priority over short-term GDP growth.</h3>
+    <div class="plain"><b>In plain English</b>The finance minister says tough choices are coming to tame inflation and save foreign currency, even if economic growth slows down.</div>
+    <p class="why prose">The announcement confirms that policy will focus on macroeconomic stabilization — reducing inflation and stabilizing the currency — rather than fueling expansion. Prioritizing stability implies tighter fiscal policy and continued high borrowing costs. That stance directly compresses domestic consumption and delays private sector capital expenditure, which refers to business investment in long-term productive assets.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>thedailystar.net</span>
+      <a href="https://www.thedailystar.net/business/news/unpopular-decisions-may-be-needed-revive-economy-finance-minister-4353946" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>BIDS projects FY27 GDP growth at 4.4%, falling short of the state target of 6.5% but beating multilateral estimates.</h3>
+    <div class="plain"><b>In plain English</b>Top researchers expect the economy to grow at 4.4% next year, lower than government hopes but higher than IMF predictions.</div>
+    <p class="why prose">The forecast by the Bangladesh Institute of Development Studies reflects subdued domestic demand alongside credit contraction. A lower growth trajectory reduces projected tax receipts for the National Board of Revenue, narrowing the fiscal space — the government&#x27;s budgetary room to spend on development without accumulating unsustainable debt. It also aligns expectations closer to reality following recent admissions that past GDP figures were inflated.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/economy/bangladeshs-gdp-growth-projected-44-fy27-bids-1624641" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>BGMEA confirms factory operations have normalized, but financial talks over air shipment costs and buyer discounts continue.</h3>
+    <div class="plain"><b>In plain English</b>Garment factories are running normally again, but owners are still fighting over who pays for emergency air freight and discounts.</div>
+    <p class="why prose">While production has resumed, exporters face margin compression — a decline in the profit retained after operating and shipping costs are deducted. Buyers are demanding price discounts and requiring air shipments to offset earlier production delays, which exporters must absorb while cotton trades at an elevated 87.1 cents per pound. These non-negotiable freight penalties will depress net export cash inflows through the first quarter.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/economy/rmg/bgmea-says-factories-back-normal-air-shipments-and-discounts-still-under-discussion" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>BERC lowers domestic jet fuel prices by Tk 30.64 to Tk 158.39 per litre, ending four consecutive months of hikes.</h3>
+    <div class="plain"><b>In plain English</b>Airlines will pay 16% less for fuel this month, providing relief to domestic ticket prices and operating costs.</div>
+    <p class="why prose">The price cut announced by the Bangladesh Energy Regulatory Commission reflects recent declines in imported petroleum benchmarks. Fuel represents over 40% of airline operating expenditure, so the reduction immediately eases working capital strain on local carriers. It also marginally trims the foreign exchange demand required by the state petroleum corporation to settle jet fuel letters of credit.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>dhakatribune.com</span>
+      <a href="https://www.dhakatribune.com/bangladesh/426799/jet-fuel-prices-drop-after-four-months-of-hikes" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>High Court suspends the activities of the LPG price-fixing committee for six months.</h3>
+    <div class="plain"><b>In plain English</b>The court paused the official committee setting cooking gas prices, leaving consumer price rules temporarily uncertain.</div>
+    <p class="why prose">The injunction creates regulatory uncertainty in the domestic distribution of liquefied petroleum gas, an essential household and transport fuel. Without monthly benchmark price ceilings, retail distributors may adjust prices arbitrarily, threatening consumer price index stability. In the medium term, private operators face margin ambiguity if retail tariffs decouple from international import parity pricing.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>dhakatribune.com</span>
+      <a href="https://www.dhakatribune.com/bangladesh/court/426811/hc-suspends-lpg-price-setting-committee%E2%80%99s" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Invest Bangladesh opens a digital portal offering a 1.25% cash incentive to individuals who attract foreign direct investment.</h3>
+    <div class="plain"><b>In plain English</b>The government launched a website paying a 1.25% commission to anyone who helps bring foreign business investment into Bangladesh.</div>
+    <p class="why prose">The measure is an administrative effort to reverse chronic deficits in the financial account — the net balance of foreign investments and loans entering an economy. Because long-term foreign direct investment brings non-debt foreign exchange, it offers durable support to the balance of payments. However, commission schemes cannot substitute for contract enforcement, tax stability, and foreign exchange repatriation guarantees.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>thedailystar.net, dhakatribune.com</span>
+      <a href="https://www.thedailystar.net/business/news/invest-bangladesh-opens-portal-fdi-incentive-scheme-4353951" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>Chattogram Port&#x27;s New Mooring terminal handles a record 5,963 TEUs in 24 hours.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s primary container terminal handled a record volume of shipping boxes in one day, speeding up cargo movements.</div>
+    <p class="why prose">Handling efficiency at Chattogram directly determines turnaround times for export vessels carrying garments and raw import containers. Clearing 5,963 twenty-foot equivalent units reduces port congestion surcharges and demurrage fees — penalties charged by shipping lines when containers remain at terminals past allotted free time. Lower logistic frictions slightly cushion supply chain margins for apparel manufacturers clearing delayed shipments.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>thedailystar.net, tbsnews.net</span>
+      <a href="https://www.thedailystar.net/business/news/new-mooring-terminal-breaks-record-container-handling-4354161" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>Customs authorities seize Tk 3 crore of stocklot garments in Chattogram over alleged abuse of duty-free bonded warehouse facilities.</h3>
+    <div class="plain"><b>In plain English</b>Customs caught an exporter illegally using tax-free cloth imports to make clothes sold domestically, seizing Tk 3 crore of goods.</div>
+    <p class="why prose">The raid targets abuse of the bonded warehouse system, which allows exporters to import raw materials zero-tariff solely for re-export. Diverting tax-exempt fabric into the domestic market creates unfair competition for local textile mills and deprives the national treasury of customs revenue. Stricter inspections curb tariff evasion but increase physical clearance lead times at container freight stations.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>thedailystar.net</span>
+      <a href="https://www.thedailystar.net/business/economy/news/tk-3cr-stocklot-garments-seized-over-alleged-bond-misuse-4353646" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>State bank forbearance softens fiscal burden while delaying capital cleanups</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#2</span><span>speculative link</span>
+  </div>
+  <div class="chain prose">Fiscal deficit constraints → Finance Ministry asks Bangladesh Bank to relax capital adequacy norms → Tk 11,098 crore state recapitalization avoided → Weak banks remain undercapitalized → BB forms 7-member council to recover bad debts instead of infusing cash.</div>
+  <div class="sowhat prose"><b>So what</b>The government saves budgetary cash today, but commercial bank balance sheets remain fragile, keeping risk premiums high across credit markets.</div>
+</article>
+<article class="card">
+  <h3>Macroeconomic austerity shifts government focus from growth to external solvency</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#3</span><span class="chip" style="--chip:#475569">#4</span><span>speculative link</span>
+  </div>
+  <div class="chain prose">High inflation and reserve depletion → Finance Minister prioritizes stability over expansion → Tighter domestic credit conditions → Independent research bodies (BIDS) slash FY27 GDP forecast to 4.4% → NBR revenue collection slows.</div>
+  <div class="sowhat prose"><b>So what</b>Corporate earnings will reflect slower revenue growth as government belt-tightening dampens domestic consumer spending.</div>
+</article>
+<article class="card">
+  <h3>Logistics efficiency buffers RMG export margins against discount penalties</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#5</span><span class="chip" style="--chip:#475569">#9</span><span>speculative link</span>
+  </div>
+  <div class="chain prose">Post-unrest production backlog forces air shipments and price discounts → Factory cash margins compress → Chattogram terminal clears record 5,963 TEUs in 24 hours → Port dwell times fall, avoiding demurrage penalties → Net losses on overseas contracts are partially cushioned.</div>
+  <div class="sowhat prose"><b>So what</b>Operating bottlenecks are clearing physically at the docks, but garment sector cash flows will stay depressed until air freight claims settle.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Regulatory forbearance</h4>
+  <p>A policy where regulators choose not to enforce standard financial rules on struggling banks, giving them more time to fix their problems.</p>
+  <p>The Finance Ministry asked the central bank to relax capital rules to avoid injecting Tk 11,098 crore into state lenders.</p><span class="stick">It is an official pause button that buys time, but does not make bad debts disappear.</span>
+</div>
+<div class="term">
+  <h4>Capital adequacy ratio</h4>
+  <p>The percentage of a bank&#x27;s own capital kept as a safety cushion against potential losses on its loans.</p>
+  <p>Three state-owned commercial banks currently fail this regulatory threshold without government capital injections.</p><span class="stick">Think of it as a bank&#x27;s financial helmet; if it is too thin, a wave of loan defaults causes insolvency.</span>
+</div>
+<div class="term">
+  <h4>Demurrage</h4>
+  <p>A penalty fee charged when shipping containers remain at a port or terminal longer than the agreed free period.</p>
+  <p>Record cargo processing at Chattogram Port helped exporters avoid heavy demurrage charges on delayed export cargo.</p><span class="stick">It is a late fee for parking shipping boxes at the dock.</span>
+</div>
+<div class="term">
+  <h4>Financial account</h4>
+  <p>The part of a country&#x27;s balance of payments that records foreign business investments, bank loans, and foreign asset purchases.</p>
+  <p>Invest Bangladesh launched a cash reward scheme to attract foreign direct investment into this account.</p><span class="stick">If the current account tracks buying and selling goods, the financial account tracks investing and borrowing capital.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 125.01</div>
+  <div style="margin-top:6px"><span class="up">+0.09%</span> <span class="muted">since 2026-12-03</span></div>
+  <p class="muted" style="margin-top:10px">LOW CONFIDENCE · 5 source(s) · spread 0.89 taka<br>currency-api 125.01, er-api 124.74, floatrates 124.76, fxratesapi 125.63, yahoo-live 125.43</p>
+  <p class="muted" style="margin-top:10px">⚠ Providers disagree by 0.89 taka (currency-api 125.01, er-api 124.74, floatrates 124.76, fxratesapi 125.63, yahoo-live 125.43). Report the taka as approximate. Do not quote a precise level and do not make predictions keyed to a threshold this spread could cross.</p>
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">104.9</td>
+<td class="num down">-0.13%</td>
+<td class="num up">+0.86%</td>
+<td class="num up">+2.54%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.98</td>
+<td class="num up">+0.79%</td>
+<td class="num down">-0.01%</td>
+<td class="num down">-1.87%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0813</td>
+<td class="num down">-0.29%</td>
+<td class="num down">-1.45%</td>
+<td class="num down">-3.52%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">5.022</td>
+<td class="num down">-1.06%</td>
+<td class="num up">+1.74%</td>
+<td class="num up">+2.62%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">87.1</td>
+<td class="num up">+0.68%</td>
+<td class="num up">+7.44%</td>
+<td class="num up">+10.10%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">83.15</td>
+<td class="num down">-1.43%</td>
+<td class="num up">+0.08%</td>
+<td class="num down">-8.46%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">91.63</td>
+<td class="num down">-1.41%</td>
+<td class="num down">-3.99%</td>
+<td class="num down">-6.80%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.584</td>
+<td class="num down">-2.05%</td>
+<td class="num up">+2.66%</td>
+<td class="num up">+19.55%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">584.5</td>
+<td class="num up">+4.10%</td>
+<td class="num up">+3.18%</td>
+<td class="num down">-1.14%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,258.0</td>
+<td class="num down">-0.32%</td>
+<td class="num down">-0.65%</td>
+<td class="num up">+5.80%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,783.3</td>
+<td class="num up">+0.33%</td>
+<td class="num up">+3.95%</td>
+<td class="num down">-7.16%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,297.07</td>
+<td class="num down">-1.47%</td>
+<td class="num down">-0.01%</td>
+<td class="num down">-0.77%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">24,186.78</td>
+<td class="num down">-2.37%</td>
+<td class="num up">+0.24%</td>
+<td class="num down">-0.53%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">50,760.79</td>
+<td class="num down">-0.77%</td>
+<td class="num down">-0.03%</td>
+<td class="num down">-1.48%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,976.3</td>
+<td class="num up">+0.46%</td>
+<td class="num up">+2.59%</td>
+<td class="num up">+1.36%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">59,944.73</td>
+<td class="num down">-2.70%</td>
+<td class="num up">+2.10%</td>
+<td class="num down">-3.61%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,272.52</td>
+<td class="num down">-1.17%</td>
+<td class="num down">-1.86%</td>
+<td class="num down">-6.89%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">83,796.94</td>
+<td class="num up">+0.52%</td>
+<td class="num up">+0.55%</td>
+<td class="num up">+8.40%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">21.67</td>
+<td class="num up">+17.39%</td>
+<td class="num down">-8.99%</td>
+<td class="num up">+30.46%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>International cotton futures will trade below 89.00 cents per pound over the next 7 trading sessions.</b>
+    <p>Resistance from international garment brands against renegotiating existing purchase prices will curb spot raw material buying by spinning mills.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>Brent crude futures will remain below $94.00 per barrel over the next 10 trading sessions.</b>
+    <p>Sluggish manufacturing sentiment across major global markets and a 1.4% daily retreat point to sustained downward pressure on petroleum benchmarks.</p>
+    <div class="badge">judged in 10 days · Commodities</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">69.3%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 124 correct, 55 wrong,
+    0 partial, 17 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Government proposes rule change to dodge Tk 11,000 crore bank bailout.
+
+State banks need billions in fresh capital to cover bad loans.
+Rather than injecting taxpayer cash, the Finance Ministry wants to relax regulatory rules.
+Meanwhile, the minister warned citizens that tough economic decisions are coming.
+
+Accounting maneuvers can delay bailouts, but they cannot fix bad debts.
+
+#BangladeshEconomy #BankingCrisis #Macroeconomics #FinanceNews</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 06 Dec 2026, 19:58 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Regulatory forbearance", "plain": "A policy where regulators choose not to enforce standard financial rules on struggling banks, giving them more time to fix their problems."}, {"term": "Capital adequacy ratio", "plain": "The percentage of a bank's own capital kept as a safety cushion against potential losses on its loans."}, {"term": "Demurrage", "plain": "A penalty fee charged when shipping containers remain at a port or terminal longer than the agreed free period."}, {"term": "Financial account", "plain": "The part of a country's balance of payments that records foreign business investments, bank loans, and foreign asset purchases."}];
+window.__POST__ = "Government proposes rule change to dodge Tk 11,000 crore bank bailout.\n\nState banks need billions in fresh capital to cover bad loans.\nRather than injecting taxpayer cash, the Finance Ministry wants to relax regulatory rules.\nMeanwhile, the minister warned citizens that tough economic decisions are coming.\n\nAccounting maneuvers can delay bailouts, but they cannot fix bad debts.\n\n#BangladeshEconomy #BankingCrisis #Macroeconomics #FinanceNews\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
