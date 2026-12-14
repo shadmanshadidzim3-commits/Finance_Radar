@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-14</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Monday, 14 December 2026</h1>
+  <div class="meta">194 stories from 27 sources ·
+    102 Bangladesh · 90 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Can broke banks really finance a factory revival?</p>
+  <ol class="flash"><li>The central bank is letting four troubled state banks lend again so closed factories can get money to reopen.</li><li>The central bank hinted at cutting interest rates, but lenders worry they must first set aside huge cash buffers for bad debts.</li><li>Twenty-one local banks lack enough financial safety cushions to absorb sudden shocks, leaving the financial system deeply vulnerable.</li><li>The tax office eliminated import duties for three years on equipment used to turn garbage into electricity.</li><li>International fashion brands signed a new pact to keep inspecting local garment factory safety standards without interruption.</li></ol>
+  <div class="stats"><div class="stat"><b>VIX (volatility)</b><span class="up">+5.29%</span></div><div class="stat"><b>Wheat</b><span class="up">+4.16%</span></div><div class="stat"><b>Nikkei 225</b><span class="down">-3.76%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a session dominated by policy divergence between domestic credit loosening and external monetary tightening. Bangladesh Bank eased lending restrictions on four state commercial banks while actively floating policy rate cuts to stimulate manufacturing. However, this domestic push occurred against a surging US dollar and a four-month current account deficit of $2.00 billion. The structural reality is that 21 commercial banks remain undercapitalised, meaning any credit expansion is built on brittle financial foundations.</p><p>What changed versus recent sessions is the mounting institutional pushback against central bank rate cuts. While monetary authorities signalled lower borrowing costs to support factory reopenings, commercial bankers pointed out that Tk 1.5 trillion in unprovisioned bad debts must be recognised first. Meanwhile, our corrected FX data shows the taka depreciated marginally to Tk 124.83 per dollar, holding steady within its tight band rather than repeating the false surge narratives of past months.</p><p>Going forward, monitor whether Bangladesh Bank follows through with an official policy rate reduction or yields to bank solvency concerns. The critical indicator is the corroborated median USD/BDT exchange rate: if import settlements push the formal rate above Tk 125.20, the central bank will have to abandon dovish rate guidance to protect foreign exchange reserves.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Regulatory forbearance and bank zombification</h3>
+    <div class="prose"><p>When banks suffer bad loans, accounting discipline requires them to deduct provisions from profit and write down equity capital. If capital falls below minimum regulatory levels, regulators should force restructuring, asset sales, or closure. Regulatory forbearance occurs when authorities relax rules instead — such as lifting lending caps on undercapitalised lenders or permitting delayed provisioning.</p><p>While this temporarily prevents bank failure and keeps credit flowing to struggling factories, it creates &#x27;zombie banks.&#x27; These institutions cannot intermediate capital efficiently because fresh deposits are absorbed to keep unviable past borrowers afloat, ultimately deepening the insolvency problem.</p></div>
+    <div class="quiz"><b>Test yourself</b>Why does easing lending caps on an undercapitalised bank often increase total financial system risk rather than solving it?</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Bangladesh Bank eased lending restrictions on four state-owned commercial banks to help revive shuttered industrial units.</h3>
+    <div class="plain"><b>In plain English</b>The central bank is letting four troubled state banks lend again so closed factories can get money to reopen.</div>
+    <p class="why prose">State banks carry severe non-performing loans, or credit where borrowers stopped making contractual interest or principal payments. Easing administrative caps injects operational credit into distressed manufacturing, but risks creating fresh bad loans without prior recapitalisation.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/bb-eases-lending-curbs-four-state-banks-4361091" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Bangladesh Bank signalled potential policy rate cuts while commercial lenders raised concerns over Tk 1.5 trillion in required provisions.</h3>
+    <div class="plain"><b>In plain English</b>The central bank hinted at cutting interest rates, but lenders worry they must first set aside huge cash buffers for bad debts.</div>
+    <p class="why prose">A cut in the policy rate — the benchmark borrowing cost the central bank charges commercial banks — lowers overall financing expenses across the economy. However, banks face severe provisioning requirements, which are mandatory cash allocations deducted from income to cushion anticipated loan defaults.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star, bdnews24.com</span>
+      <a href="https://www.thedailystar.net/business/economy/news/the-right-time-cut-policy-rate-4361051" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Central bank stress data showed 21 commercial banks breached regulatory capital ratios as sector loss provisions covered only 54% of requirements.</h3>
+    <div class="plain"><b>In plain English</b>Twenty-one local banks lack enough financial safety cushions to absorb sudden shocks, leaving the financial system deeply vulnerable.</div>
+    <p class="why prose">Capital adequacy measures a bank&#x27;s core capital against its risk-weighted assets to ensure solvency during balance sheet shocks. The deficit threatens financial stability and limits new credit creation across the private sector.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/banking/banks-face-triple-threat-bad-loans-capital-erosion-and-deposit-flight-bb-report" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>The National Board of Revenue waived customs duties and import taxes for three years on capital machinery for waste-to-energy power plants.</h3>
+    <div class="plain"><b>In plain English</b>The tax office eliminated import duties for three years on equipment used to turn garbage into electricity.</div>
+    <p class="why prose">Tariff exemptions reduce capital expenditure, meaning the upfront funds required to purchase physical assets and construct facilities. Lower capital costs improve the internal rate of return for municipal energy infrastructure projects.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star, The Business Standard</span>
+      <a href="https://www.thedailystar.net/business/economy/news/three-year-duty-tax-break-waste-energy-plant-imports-4360971" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Global apparel brands and trade unions signed an interim agreement ensuring uninterrupted workplace safety monitoring across Bangladesh RMG units.</h3>
+    <div class="plain"><b>In plain English</b>International fashion brands signed a new pact to keep inspecting local garment factory safety standards without interruption.</div>
+    <p class="why prose">Institutional safety pacts protect compliance certification, which is mandatory for maintaining preferred supplier status among major Western retailers. This agreement protects garment export order books, which generate over 80% of national foreign exchange earnings.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/new-deal-ensures-uninterrupted-rmg-safety-monitoring-4361036" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Import surges expanded Bangladesh&#x27;s current account deficit to $2.00 billion during the first four months of the fiscal year.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh spent $2 billion more on foreign goods and services than it earned overseas over four months.</div>
+    <p class="why prose">The current account deficit tracks the net balance of foreign trade, services, and primary transfers. A widening gap drains domestic foreign currency reserves and accelerates spot depreciation pressures against the US dollar.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOcmpGem1iT3lhZUFXVnpPWks4VlJ2U0tyaXVKNlpVM1N0VFhpSmd2QVNVSVB1bGVMUzVNUy1rRjBYZ1NaeXpkWXVJaTdGNDZGZF9IRVVybjV3d2Jfdi11aVR4Q1V6T2JKM040OVRpLVpTMmFlTk9PeTUxWXV0cjV3Z2YxRlotbUtLQkxTY2ZILVh2R2FkQ2xfanR2U1NaeW9UQjAyWDRR?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>The US Dollar Index climbed to 105.92 as two-to-ten-year Treasury yield spreads narrowed on expectations of additional Federal Reserve monetary tightening.</h3>
+    <div class="plain"><b>In plain English</b>The US dollar strengthened worldwide because investors anticipate American interest rates will stay higher for longer.</div>
+    <p class="why prose">Yield curve flattening occurs when short-term interest rates rise relative to long-term rates, indicating aggressive central bank monetary tightening. A stronger greenback increases sovereign debt servicing costs and raises import invoices priced in foreign currency.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0e7490">Global Macro</span><span class="tick">DX-Y.NYB</span>
+      <span>reaches Bangladesh indirectly</span>
+      <span>The Wall Street Journal</span>
+      <a href="https://www.wsj.com/economy/u-s-two-to-10-year-yield-spread-narrows-to-two-year-low-on-prospect-of-more-fed-hikes-3e4b113f?mod=rss_markets_main" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Corroborated median USD/BDT spot rates settled at Tk 124.83, reflecting a modest 0.10% taka depreciation amid persistent commercial import demand.</h3>
+    <div class="plain"><b>In plain English</b>The US dollar cost Tk 124.83 in the formal currency market, edging slightly higher as import payments continued.</div>
+    <p class="why prose">The exchange rate determines the domestic price of foreign currencies. The reading is corroborated across five independent providers with a tight 0.22 taka spread, reflecting ongoing FX illiquidity as Bangladesh Bank curbs speculative trading.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>currency-api, er-api, floatrates, fxratesapi, yahoo-live</span>
+      
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>International cotton futures slipped 1.49% to 91.01 cents per pound, yet remain up 18.19% over the past month.</h3>
+    <div class="plain"><b>In plain English</b>Raw cotton prices dipped today but remain 18% higher than a month ago, keeping apparel manufacturing costs elevated.</div>
+    <p class="why prose">Raw cotton is the primary cost of goods sold for spinning mills and garment makers. Elevated prices squeeze gross margin — revenue remaining after direct manufacturing expenses — especially when buyers refuse price renegotiations.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#a16207">Commodities</span><span class="tick">CT=F</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>Bangladesh formally launched free trade agreement negotiations with the European Union to protect export access after LDC graduation.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh began trade pact talks with the European Union to avoid paying new tariffs when its developing nation trade perks end.</div>
+    <p class="why prose">Graduation from Least Developed Country status removes duty-free access under the Everything But Arms scheme. Negotiating a bilateral preferential trade agreement preserves duty-free access to Bangladesh&#x27;s largest export destination.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Financial Express, The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOcHRMT25VenJqMVNCN0lCblVpaFppZ1hkWm1hN0VlNU12UUNlUkp5cGZFdUk2NUxTVDlMZU9Dd0tDVXA4ZG1zbkx4b2ZoWk9lWUs4M19yZlVjc3V4SU15VW9vYlEtVjIxRzdrSkJnbFFmQ3N4anRQcU51dzU1aldmS29pS1VmYTZVV1lxRg?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>US Dollar Strength Worsens Domestic Current Account Pressure</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#6</span><span class="chip" style="--chip:#475569">#7</span><span class="chip" style="--chip:#475569">#8</span><span>strong link</span>
+  </div>
+  <div class="chain prose">US Fed rate hike expectations rise → US Dollar Index climbs to 105.92 → imported energy and raw commodity invoices expand in local currency → Bangladesh 4-month current account deficit reaches $2.00 billion → taka weakens to Tk 124.83.</div>
+  <div class="sowhat prose"><b>So what</b>Bangladesh Bank must continue selling scarce reserves to settle letters of credit, keeping system liquidity constrained.</div>
+</article>
+<article class="card">
+  <h3>State Bank Loan Deregulation Collides With Systemic Undercapitalisation</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#2</span><span class="chip" style="--chip:#475569">#3</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Central bank relaxes lending curbs on four weak state banks → state banks issue loans to reopen closed factories → sector already faces Tk 1.5 trillion provisioning shortfall and 21 capital breaches → balance sheet fragility increases.</div>
+  <div class="sowhat prose"><b>So what</b>Expanding credit via undercapitalised lenders risks generating fresh non-performing loans rather than sustainable growth.</div>
+</article>
+<article class="card">
+  <h3>Cotton Price Shock Pressures Post-LDC Apparel Strategy</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#5</span><span class="chip" style="--chip:#475569">#9</span><span class="chip" style="--chip:#475569">#10</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Cotton remains up 18.19% over the past month → garment mill margins compress → global buyers demand uninterrupted safety standards → Bangladesh accelerates EU trade agreement talks to avoid future post-graduation tariffs.</div>
+  <div class="sowhat prose"><b>So what</b>Garment exporters cannot absorb higher material input costs without securing long-term duty-free market access.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Non-performing loan</h4>
+  <p>A loan where the borrower has stopped making interest or principal payments for a specified period, usually 90 days.</p>
+  <p>State banks are being allowed to resume lending despite carrying massive non-performing loan books.</p><span class="stick">An asset that stops generating income and starts destroying bank capital.</span>
+</div>
+<div class="term">
+  <h4>Policy rate</h4>
+  <p>The benchmark interest rate set by a central bank at which it lends short-term money to commercial banks.</p>
+  <p>Bangladesh Bank signalled rate cuts while inflation remains elevated and global central banks stay restrictive.</p><span class="stick">The master price of money that dictates what every borrower pays and every saver earns.</span>
+</div>
+<div class="term">
+  <h4>Loan-loss provisioning</h4>
+  <p>An expense that banks set aside from operating income to cover expected future losses from defaulted loans.</p>
+  <p>Lenders highlighted a Tk 1.5 trillion provisioning gap that directly erodes regulatory capital.</p><span class="stick">Setting aside rainy-day cash today so bad debts do not sink the bank tomorrow.</span>
+</div>
+<div class="term">
+  <h4>Current account deficit</h4>
+  <p>The amount by which a country&#x27;s total imports of goods, services, and transfers exceed its total exports.</p>
+  <p>Data revealed Bangladesh&#x27;s four-month current account deficit widened to $2.00 billion.</p><span class="stick">A national overdraft checking account measuring whether more money is flowing abroad than entering.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 124.83</div>
+  <div style="margin-top:6px"><span class="up">+0.10%</span> <span class="muted">since 2026-12-13</span></div>
+  <p class="muted" style="margin-top:10px">verified across 5 sources · spread 0.22 taka<br>currency-api 124.80, er-api 124.87, floatrates 124.74, fxratesapi 124.96, yahoo-live 124.83</p>
+  
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">105.92</td>
+<td class="num up">+0.39%</td>
+<td class="num up">+1.23%</td>
+<td class="num up">+2.29%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.18</td>
+<td class="num down">-0.61%</td>
+<td class="num down">-0.85%</td>
+<td class="num down">-2.18%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0745</td>
+<td class="num down">-0.16%</td>
+<td class="num down">-0.71%</td>
+<td class="num down">-2.54%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">4.859</td>
+<td class="num down">-0.49%</td>
+<td class="num down">-2.90%</td>
+<td class="num down">-5.12%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">91.01</td>
+<td class="num down">-1.49%</td>
+<td class="num up">+3.74%</td>
+<td class="num up">+18.19%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">77.62</td>
+<td class="num up">+0.54%</td>
+<td class="num down">-4.87%</td>
+<td class="num down">-9.45%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">84.84</td>
+<td class="num up">+0.08%</td>
+<td class="num down">-5.62%</td>
+<td class="num down">-8.22%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.906</td>
+<td class="num down">-1.64%</td>
+<td class="num up">+12.34%</td>
+<td class="num up">+25.11%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">557.0</td>
+<td class="num up">+4.16%</td>
+<td class="num up">+0.77%</td>
+<td class="num down">-5.11%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,252.25</td>
+<td class="num down">-0.95%</td>
+<td class="num down">-0.20%</td>
+<td class="num up">+1.89%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,686.0</td>
+<td class="num down">-1.54%</td>
+<td class="num down">-2.61%</td>
+<td class="num down">-4.33%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">6,984.58</td>
+<td class="num down">-1.15%</td>
+<td class="num down">-3.29%</td>
+<td class="num down">-5.82%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">23,308.75</td>
+<td class="num down">-1.18%</td>
+<td class="num down">-2.17%</td>
+<td class="num down">-4.90%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">48,499.55</td>
+<td class="num down">-1.01%</td>
+<td class="num down">-3.81%</td>
+<td class="num down">-6.02%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,757.71</td>
+<td class="num down">-0.31%</td>
+<td class="num down">-2.00%</td>
+<td class="num down">-1.14%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">57,564.61</td>
+<td class="num down">-3.76%</td>
+<td class="num down">-3.97%</td>
+<td class="num down">-3.52%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,227.41</td>
+<td class="num down">-0.88%</td>
+<td class="num down">-0.20%</td>
+<td class="num down">-6.43%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">84,605.19</td>
+<td class="num up">+0.91%</td>
+<td class="num up">+0.96%</td>
+<td class="num up">+3.05%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">24.48</td>
+<td class="num up">+5.29%</td>
+<td class="num up">+5.25%</td>
+<td class="num up">+6.85%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The corroborated median USD/BDT rate settled at Tk 124.83 on 2026-12-14, remaining well below the Tk 125.50 threshold across all seven intervening sessions.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Defensive central bank foreign exchange interventions and administrative curbs on speculative trading successfully kept formal spot quotes anchored below Tk 125.50.</p>
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — The corroborated median USD/BDT rate settled at Tk 124.83 on 2026-12-14, failing to cross the Tk 125.00 threshold within the five-business-session window.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Underestimated Bangladesh Bank&#x27;s ability to hold spot rates steady through direct dollar injections from reserves and administrative pressure on commercial bank trading desks.</p>
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>The corroborated median USD/BDT rate will remain below Tk 125.20 across the next 5 business sessions.</b>
+    <p>Bangladesh Bank continues to enforce moral suasion against speculative quoting and supplies dollars directly to clear priority import letters of credit.</p>
+    <div class="badge">judged in 5 days · FX</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>Bangladesh Bank will not announce an official cut to the benchmark policy repo rate before December 31, 2026.</b>
+    <p>Severe banking capital deficits of Tk 1.5 trillion and a widening $2.00 billion current account deficit prevent easing without risking external currency destabilisation.</p>
+    <div class="badge">judged in 17 days · BD Policy</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>International cotton futures will remain above 88.00 cents per pound over the next 7 calendar days.</b>
+    <p>Despite a 1.49% one-day dip to 91.01 cents, strong 18.19% monthly momentum and shipping constraints maintain a firm floor above 88 cents.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">69.5%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 130 correct, 57 wrong,
+    0 partial, 29 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Can broke banks really finance a factory revival?
+
+Bangladesh Bank is easing lending caps on 4 state-owned banks to reopen closed factories.
+
+Yet 21 local banks currently lack required regulatory capital.
+
+At the same time, the national trade gap pushed our current account deficit to $2 billion.
+
+Lending without cash buffers is a risky gamble.
+
+Reviving industrial growth requires cleaning up bank balance sheets before pumping new loans.
+
+#BangladeshEconomy #Banking #Dhaka #Macroeconomics</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 15 Dec 2026, 03:27 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Non-performing loan", "plain": "A loan where the borrower has stopped making interest or principal payments for a specified period, usually 90 days."}, {"term": "Policy rate", "plain": "The benchmark interest rate set by a central bank at which it lends short-term money to commercial banks."}, {"term": "Loan-loss provisioning", "plain": "An expense that banks set aside from operating income to cover expected future losses from defaulted loans."}, {"term": "Current account deficit", "plain": "The amount by which a country's total imports of goods, services, and transfers exceed its total exports."}];
+window.__POST__ = "Can broke banks really finance a factory revival?\n\nBangladesh Bank is easing lending caps on 4 state-owned banks to reopen closed factories.\n\nYet 21 local banks currently lack required regulatory capital.\n\nAt the same time, the national trade gap pushed our current account deficit to $2 billion.\n\nLending without cash buffers is a risky gamble.\n\nReviving industrial growth requires cleaning up bank balance sheets before pumping new loans.\n\n#BangladeshEconomy #Banking #Dhaka #Macroeconomics\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
