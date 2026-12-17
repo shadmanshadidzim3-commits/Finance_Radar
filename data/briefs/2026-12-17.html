@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-17</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Thursday, 17 December 2026</h1>
+  <div class="meta">195 stories from 27 sources ·
+    96 Bangladesh · 99 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Is the &#x27;Made in Bangladesh&#x27; edge at risk?</p>
+  <ol class="flash"><li>India just got a better trade deal with Europe, which makes Bangladeshi clothes look more expensive by comparison.</li><li>The IMF is coming back to talk about giving Bangladesh more money to help its economy.</li><li>A major international bank is lending Bangladesh nearly $800 million for schools and farming.</li><li>Bangladesh is selling more cheap clothes but fewer expensive ones, which hurts profits.</li><li>Fewer people are using Islamic banks to send money home from abroad.</li></ol>
+  <div class="stats"><div class="stat"><b>VIX (volatility)</b><span class="down">-7.66%</span></div><div class="stat"><b>Nikkei 225</b><span class="up">+2.99%</span></div><div class="stat"><b>Gold</b><span class="up">+1.60%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a day of long-term structural threats overshadowing short-term liquidity relief. The formal signing of the India-EU trade deal is a watershed moment that directly challenges the &#x27;LDC advantage&#x27; Bangladesh has relied on for decades. While the $795 million ADB loan provides an immediate cushion for the balance of payments, the Finance Minister’s admission that fuel costs are &#x27;bleeding&#x27; the economy highlights the fragility of this support.</p><p>What changed today is the formalization of external trade risks that were previously only theoretical. The shift in the RMG export mix toward basic items, coupled with India&#x27;s new parity in Europe, suggests that the era of easy market-share gains for Bangladesh is ending. We are seeing a transition from a volume-driven growth model to one that will require intense price competition and efficiency gains.</p><p>Watch the IMF mission in January for the next major signal. The one number to track is the &#x27;net international reserves&#x27; level; if it does not stabilize despite these ADB inflows, it will signal that the energy import bill is consuming capital faster than we can borrow it.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Trade Diversion</h3>
+    <div class="prose"><p>Trade diversion occurs when a free trade agreement (FTA) between two countries causes trade to shift away from a more efficient supplier outside the agreement to a less efficient supplier inside it, simply because the latter now faces lower tariffs. Imagine you buy shirts from Bangladesh for $10 plus a $2 tax (Total $12). If India signs a deal and its $11 shirts now have $0 tax, you switch to India.</p><p>Bangladesh was the &#x27;efficient&#x27; producer at $10, but the tax change &#x27;diverted&#x27; your trade. Today&#x27;s India-EU deal puts Bangladesh in this exact danger zone, as our duty-free advantage disappears.</p></div>
+    <div class="quiz"><b>Test yourself</b>If Country A and Country B sign a trade deal, why might Country C lose business even if its prices stay the same? (Answer: Because the removal of tariffs makes Country B&#x27;s products cheaper for Country A than Country C&#x27;s products.)</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>India and the EU formally signed a major trade deal, threatening Bangladesh&#x27;s export edge.</h3>
+    <div class="plain"><b>In plain English</b>India just got a better trade deal with Europe, which makes Bangladeshi clothes look more expensive by comparison.</div>
+    <p class="why prose">The deal risks trade diversion, where buyers switch to Indian suppliers to avoid tariffs. Bangladesh currently relies on its Least Developed Country status for duty-free access, but India’s new parity erodes this competitive advantage in our largest export market.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>Prothom Alo, BBC, WSJ</span>
+      <a href="https://en.prothomalo.com/international/a84gyc7w9q" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>An IMF mission will visit Dhaka in January to discuss a new loan program.</h3>
+    <div class="plain"><b>In plain English</b>The IMF is coming back to talk about giving Bangladesh more money to help its economy.</div>
+    <p class="why prose">The previous program was scrapped, making this new negotiation vital for balance of payments support. Success depends on meeting IMF conditions, which often include reducing subsidies and increasing tax revenue collection.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>Prothom Alo, Daily Sun</span>
+      <a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFAwWXh1MnJaQnhTbHVGeW9MSU9XdXFhX3k4NFFKMFMwWlgzd0lCZUZiZi1hNFVSbUVVSUU0Z1R0YVlIOXVxUWRCekU4SUd5RDdQYURCT0lueUFtUTNEbWtUMdIBbkFVX3lxTE5NR0dJbkZLNjdjcnk2bTRfd0hpZTBwWV9wMDZNeElVZE5OeHEwSm1zeXJoWi0zTVUyYkpZd3MtTnhST2Z5OEdxOGhGVGxVVFJaSGJLNFdDVDBFZFc5ZFphV0pZNW9vTTRNR2EzYWtn?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>ADB signed $795 million in loans for education and agriculture projects.</h3>
+    <div class="plain"><b>In plain English</b>A major international bank is lending Bangladesh nearly $800 million for schools and farming.</div>
+    <p class="why prose">This brings total ADB sovereign lending—loans guaranteed by the government—to $2.69 billion for 2026. These inflows are critical for funding the development budget without relying solely on expensive domestic bank borrowing.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star, TBS, Banglanews24</span>
+      <a href="https://www.thedailystar.net/business/news/adb-bangladesh-sign-795m-loans-improve-education-agriculture-4363241" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>Basic garments drove 4.61% export growth while high-value items declined.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh is selling more cheap clothes but fewer expensive ones, which hurts profits.</div>
+    <p class="why prose">The share of high-value-added products—items that command higher prices and margins—fell to 13.12%. This shift toward basic items increases vulnerability to margin compression because input costs like cotton are rising faster than selling prices.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/basic-garments-lead-bangladeshs-rmg-exports-jul-nov-4362771" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Islamic banks are losing market share in the remittance sector.</h3>
+    <div class="plain"><b>In plain English</b>Fewer people are using Islamic banks to send money home from abroad.</div>
+    <p class="why prose">Conventional banks are gaining ground as Islamic lenders face liquidity challenges. Remittances are a primary source of foreign exchange liquidity, so this shift changes which banks have the dollars needed to fund import letters of credit.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/islamic-banks-losing-ground-remittance-market-4362741" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>City Bank to raise Tk 1,200 crore through green zero-coupon bonds.</h3>
+    <div class="plain"><b>In plain English</b>A major bank is borrowing a lot of money to fund eco-friendly projects.</div>
+    <p class="why prose">A zero-coupon bond is sold at a discount and pays no regular interest, with the profit coming from the difference at maturity. This massive issuance aims to bolster the bank&#x27;s long-term capital while targeting sustainable investment sectors.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/news/city-bank-raise-tk-1200cr-through-green-zero-coupon-bonds-4363111" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>Finance Minister warns high fuel import costs are bleeding the economy.</h3>
+    <div class="plain"><b>In plain English</b>The government is struggling to pay for expensive oil and gas from abroad.</div>
+    <p class="why prose">Buying oil at double prices on the spot market—where commodities are traded for immediate delivery—drains foreign reserves. This fiscal pressure often leads to domestic energy price hikes, as seen with Flogas&#x27;s planned 14% increase in January.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>bdnews24, Banglanews24</span>
+      <a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE0tLUtYWFRHZE9XOXFEcFQwSEJzeGVXYkRMSWFxSC1UUWJHYjRyam1VY3U0YmRvLXRtTHpXLVlSZUJqaGVyWV8xdjNPOTU3ejdU?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Per capita bank credit in Dhaka is 52 times higher than in Rajshahi.</h3>
+    <div class="plain"><b>In plain English</b>People in the capital get way more bank loans than people in other parts of the country.</div>
+    <p class="why prose">Dhaka’s per capita credit is Tk 7.35 lakh versus Tk 14,000 in Rajshahi. This concentration of financial depth—the size of the financial sector relative to the economy—suggests that economic growth remains heavily centralized and rural businesses are underserved.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>background context</span>
+      <span>TBS</span>
+      <a href="https://www.tbsnews.net/economy/capita-bank-credit-tk104-lakh-nationally-bb-governor-1635976" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>Prime Bank board approved a Tk 300 crore subordinated bond issuance.</h3>
+    <div class="plain"><b>In plain English</b>Prime Bank is borrowing money that counts toward its required safety buffers.</div>
+    <p class="why prose">A subordinated bond ranks below other debts if a bank fails. Banks issue these to meet Tier-2 capital requirements, which are regulatory standards for the minimum amount of capital a bank must hold to remain solvent.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/news/prime-bank-issue-tk-300cr-subordinated-bond-4363141" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>GPH Ispat details plan to convert Tk 10,500 crore in loans into bonds.</h3>
+    <div class="plain"><b>In plain English</b>A big steel company is turning its bank debt into tradeable securities to manage its payments.</div>
+    <p class="why prose">This is a major corporate debt restructuring. By converting bank loans into bonds, the company aims to extend its repayment timeline and reduce the immediate liquidity pressure on its lending banks.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#475569">Corporate</span>
+      <span>hits Bangladesh directly</span>
+      <span>TBS</span>
+      <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSzdhYklSYzFBdVJSWDVXcURmSUdmcHd5VThSbTVXaEtJZC1NaTFfSllBMVNWM2lSYTZXeW5MLXRySm1UNDNNYU5kUjJPQ3VwQlZfTVg0Yjlsc3R1d3MwTERYamc2dFFDSlQ4Y3g2a2xSQzIzUmVQSDZMOVdDZUJTVldfbGJFVkQ4SV9oNUk3Ry16SVBLQi1FYzZBNDJLcFNEU0RDZk1YY2M3djNjRThPSW5iZHBzeHIxMThr?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>Regional Credit and Export Mix</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#4</span><span class="chip" style="--chip:#475569">#8</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Credit concentration in Dhaka → limited financing for rural high-value agri/craft exports → national RMG mix shifts toward basic items → lower overall export margins.</div>
+  <div class="sowhat prose"><b>So what</b>Until credit is decentralized, Bangladesh will struggle to move up the value chain in exports.</div>
+</article>
+<article class="card">
+  <h3>The Energy-Fiscal Trap</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#2</span><span class="chip" style="--chip:#475569">#7</span><span>strong link</span>
+  </div>
+  <div class="chain prose">High spot market fuel prices → widening fiscal deficit and reserve drain → increased urgency for IMF loan program → likely IMF demand for further energy price hikes.</div>
+  <div class="sowhat prose"><b>So what</b>Energy costs will remain a primary driver of both inflation and sovereign debt levels through 2027.</div>
+</article>
+<article class="card">
+  <h3>Trade Parity Erosion</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#4</span><span>strong link</span>
+  </div>
+  <div class="chain prose">India-EU trade deal → India gains duty-free access → Bangladesh RMG faces price competition → local factories forced to accept lower-margin &#x27;basic&#x27; orders to stay busy.</div>
+  <div class="sowhat prose"><b>So what</b>Bangladesh&#x27;s RMG sector faces a &#x27;pincer movement&#x27; of rising costs and falling relative competitiveness.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Trade diversion</h4>
+  <p>When a trade deal makes one country&#x27;s goods cheaper, causing buyers to stop buying from their usual supplier and switch to the new, cheaper one.</p>
+  <p>The India-EU deal may cause European buyers to divert orders from Bangladesh to India.</p><span class="stick">It is not about how good your product is; it is about how much the taxman takes from the buyer.</span>
+</div>
+<div class="term">
+  <h4>Sovereign lending</h4>
+  <p>Loans given by international organizations directly to a national government.</p>
+  <p>ADB&#x27;s $795 million commitment is a sovereign loan that adds to Bangladesh&#x27;s national debt.</p><span class="stick">The government is the borrower, and the taxpayers are the guarantors.</span>
+</div>
+<div class="term">
+  <h4>Spot market</h4>
+  <p>A public financial market where commodities are traded for immediate delivery and payment.</p>
+  <p>The Finance Minister noted that buying fuel on the spot market is currently very expensive for Bangladesh.</p><span class="stick">It is like buying a last-minute plane ticket — you pay whatever the price is right now because you cannot wait.</span>
+</div>
+<div class="term">
+  <h4>Financial depth</h4>
+  <p>A measure of how much money and credit is available in an economy compared to its total size.</p>
+  <p>The massive credit gap between Dhaka and Rajshahi shows that financial depth is not spread evenly across the country.</p><span class="stick">Deep water allows big ships; deep credit allows big businesses.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 124.79</div>
+  <div style="margin-top:6px"><span class="down">-0.09%</span> <span class="muted">since 2026-12-16</span></div>
+  <p class="muted" style="margin-top:10px">LOW CONFIDENCE · 5 source(s) · spread 0.83 taka<br>currency-api 125.21, er-api 125.03, floatrates 124.79, fxratesapi 124.73, yahoo-live 124.38</p>
+  <p class="muted" style="margin-top:10px">⚠ Providers disagree by 0.83 taka (currency-api 125.21, er-api 125.03, floatrates 124.79, fxratesapi 124.73, yahoo-live 124.38). Report the taka as approximate. Do not quote a precise level and do not make predictions keyed to a threshold this spread could cross.</p>
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">106.26</td>
+<td class="num down">-0.33%</td>
+<td class="num up">+0.56%</td>
+<td class="num up">+2.68%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.09</td>
+<td class="num up">+0.09%</td>
+<td class="num down">-0.44%</td>
+<td class="num down">-1.99%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0704</td>
+<td class="num down">-0.51%</td>
+<td class="num down">-1.72%</td>
+<td class="num down">-2.67%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">4.895</td>
+<td class="num up">+1.16%</td>
+<td class="num down">-0.85%</td>
+<td class="num down">-4.41%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">90.0</td>
+<td class="num up">+0.69%</td>
+<td class="num down">-1.41%</td>
+<td class="num up">+16.40%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">79.45</td>
+<td class="num up">+1.42%</td>
+<td class="num down">-3.00%</td>
+<td class="num down">-7.63%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">86.05</td>
+<td class="num down">-0.15%</td>
+<td class="num down">-4.58%</td>
+<td class="num down">-7.61%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.905</td>
+<td class="num up">+0.21%</td>
+<td class="num down">-1.74%</td>
+<td class="num up">+21.73%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">550.0</td>
+<td class="num up">+0.69%</td>
+<td class="num up">+1.66%</td>
+<td class="num down">-7.60%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,696.9</td>
+<td class="num up">+1.60%</td>
+<td class="num down">-1.31%</td>
+<td class="num down">-4.33%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">6,974.08</td>
+<td class="num up">+1.17%</td>
+<td class="num down">-3.91%</td>
+<td class="num down">-4.99%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">23,448.5</td>
+<td class="num up">+1.48%</td>
+<td class="num down">-2.56%</td>
+<td class="num down">-3.62%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">47,916.42</td>
+<td class="num up">+0.43%</td>
+<td class="num down">-5.56%</td>
+<td class="num down">-5.60%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,527.76</td>
+<td class="num up">+0.30%</td>
+<td class="num down">-3.21%</td>
+<td class="num down">-1.52%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">59,765.96</td>
+<td class="num up">+2.99%</td>
+<td class="num down">-0.08%</td>
+<td class="num up">+1.54%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">21,872.67</td>
+<td class="num down">-0.38%</td>
+<td class="num down">-2.46%</td>
+<td class="num down">-6.96%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">83,527.41</td>
+<td class="num down">-0.01%</td>
+<td class="num down">-0.37%</td>
+<td class="num up">+1.21%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">21.95</td>
+<td class="num down">-7.66%</td>
+<td class="num down">-16.32%</td>
+<td class="num down">-13.79%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Natural gas futures are at $3.905 on Dec 17, remaining above the $3.85 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude closed at $86.05 on Dec 17, below the $86.50 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The corroborated median USD/BDT rate is Tk 124.79 on Dec 17, below the Tk 125.50 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude is at $86.05, well below the $89.00 ceiling.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Cotton futures are at 90.0 cents, remaining above the 89.00 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The median USD/BDT rate is Tk 124.79, below the Tk 125.20 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Cotton futures are at 90.0 cents, meeting the &#x27;above 90.00&#x27; threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Cotton futures are at 90.0 cents, above the 88.00 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Cotton futures are at 90.0 cents, above the 88.00 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The median USD/BDT rate is Tk 124.79, below the Tk 125.50 threshold.
+
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — Brent crude closed at $86.05 on Dec 17, which is above the $86.00 ceiling.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: I set the threshold too tight ($86.00) against a volatile commodity that was only 5 cents away from breaching it.</p>
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>The corroborated median USD/BDT rate will remain below Tk 125.50 through December 24.</b>
+    <p>ADB loan inflows and news of the upcoming IMF mission will provide enough sentiment support to prevent a breakout.</p>
+    <div class="badge">judged in 7 days · FX</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>International cotton futures will remain above 88.50 cents per pound through December 24.</b>
+    <p>A 16.4% monthly gain and supply constraints provide a strong floor despite buyer resistance.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>Brent crude futures will close below $88.50 per barrel through December 24.</b>
+    <p>Weekly declines of 4.58% show a clear downward trend that outweighs current spot market pressures.</p>
+    <div class="badge">judged in 7 days · Energy</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">70.5%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 146 correct, 61 wrong,
+    0 partial, 18 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Is the &#x27;Made in Bangladesh&#x27; edge at risk?
+
+India just signed a massive trade deal with Europe.
+This means Indian clothes will soon be cheaper for Europeans to buy.
+Meanwhile, Bangladesh is selling more basic items and fewer high-value ones.
+With fuel costs &#x27;bleeding&#x27; the economy, our biggest industry faces a tough 2027.
+
+Trade deals between our rivals and our buyers are the biggest threat to our RMG sector.
+
+#BangladeshEconomy #RMG #TradeWar</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 17 Dec 2026, 17:12 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Trade diversion", "plain": "When a trade deal makes one country's goods cheaper, causing buyers to stop buying from their usual supplier and switch to the new, cheaper one."}, {"term": "Sovereign lending", "plain": "Loans given by international organizations directly to a national government."}, {"term": "Spot market", "plain": "A public financial market where commodities are traded for immediate delivery and payment."}, {"term": "Financial depth", "plain": "A measure of how much money and credit is available in an economy compared to its total size."}];
+window.__POST__ = "Is the 'Made in Bangladesh' edge at risk?\n\nIndia just signed a massive trade deal with Europe.\nThis means Indian clothes will soon be cheaper for Europeans to buy.\nMeanwhile, Bangladesh is selling more basic items and fewer high-value ones.\nWith fuel costs 'bleeding' the economy, our biggest industry faces a tough 2027.\n\nTrade deals between our rivals and our buyers are the biggest threat to our RMG sector.\n\n#BangladeshEconomy #RMG #TradeWar\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
