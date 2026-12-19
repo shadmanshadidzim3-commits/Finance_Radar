@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-19</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Saturday, 19 December 2026</h1>
+  <div class="meta">174 stories from 25 sources ·
+    90 Bangladesh · 82 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Bangladesh Bank takes direct control of Padma Bank as bad loans hit crisis levels.</p>
+  <ol class="flash"><li>The central bank took direct control of a failing commercial bank to protect customer money and stop further losses.</li><li>Banks lost money overall because they had to set aside billions to cover unpaid customer debts.</li><li>Bangladesh is negotiating a zero-tax trade deal with Europe before losing its low-income country trade perks.</li><li>Government spending on imported gas is so high that money is being diverted away from roads and schools.</li><li>Japan increased borrowing costs to its highest rate in three decades, making global loans more expensive.</li></ol>
+  <div class="stats"><div class="stat"><b>VIX (volatility)</b><span class="down">-14.67%</span></div><div class="stat"><b>Cotton</b><span class="up">+2.42%</span></div><div class="stat"><b>Nasdaq Composite</b><span class="up">+1.92%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a session of regulatory reckoning in Bangladesh&#x27;s banking sector, marked by administrative intervention at Padma Bank and sector-wide losses of Tk 10,700 crore. The central bank&#x27;s appointment of an administrator confirms that non-performing assets have overwhelmed equity buffers at vulnerable lenders. Simultaneously, rising international energy and cotton prices intensified the cost squeeze on domestic manufacturing.</p><p>What changed versus recent sessions is the formal shift from balance sheet stress reporting to direct central bank takeover of distressed lenders. While previous notes highlighted rising NPL ratios and commercial bank losses, Bangladesh Bank has now stepped in directly to dissolve an unviable commercial board. In commodities, cotton futures broke above 91 cents, snapping the short-term price stability seen earlier in December.</p><p>Looking ahead, watch how commercial lenders manage year-end liquidity as industrial credit demand stagnates and dollar settlement costs remain high. The key figure to track is the spread between interbank and kerb-market dollar rates, alongside the central bank&#x27;s net reserve sales, which will indicate whether administrative controls are containing foreign currency outflows.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Prompt Corrective Action (PCA)</h3>
+    <div class="prose"><p>Prompt Corrective Action is a regulatory framework used by central banks to intervene in commercial banks before they fail completely. When a bank&#x27;s capital adequacy ratio or bad loan ratio breaches specific safety thresholds, the regulator automatically steps in. Intervention begins with restrictions on dividend payments, branch expansion, and executive bonuses.</p><p>If balance sheets continue to deteriorate, the central bank takes direct operational control by dissolving the board of directors and appointing a statutory administrator, as Bangladesh Bank did with Padma Bank. The goal is to force loss recognition and protect depositors before losses spread through the interbank payment network.</p></div>
+    <div class="quiz"><b>Test yourself</b>Why does a central bank remove a commercial bank&#x27;s board and install an administrator rather than allowing the market to resolve the bank&#x27;s insolvency?</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Bangladesh Bank dissolved the board of Padma Bank and appointed an administrator to manage the troubled lender.</h3>
+    <div class="plain"><b>In plain English</b>The central bank took direct control of a failing commercial bank to protect customer money and stop further losses.</div>
+    <p class="why prose">The central bank initiated bank resolution — the formal regulatory process of restructuring or winding down an insolvent lender to prevent systemic contagion. Padma Bank has struggled with chronic non-performing loans, which are loans where borrowers have stopped making scheduled interest or principal payments. The state administrator must now stabilize liquidity and ring-fence depositor liabilities.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star, The Business Standard</span>
+      <a href="https://www.thedailystar.net/business/banking/news/bangladesh-bank-dissolves-padma-bank-board-appoints-administrator-4364121" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Commercial banks incurred aggregate losses of Tk 10,700 crore in the first half of the year due to massive loan provisioning.</h3>
+    <div class="plain"><b>In plain English</b>Banks lost money overall because they had to set aside billions to cover unpaid customer debts.</div>
+    <p class="why prose">According to The Business Standard, mounting bad debts forced banks to expand loan-loss provisioning — the accounting expense lenders set aside to absorb anticipated credit defaults. These write-offs eroded bank capital reserves, pushing several institutions into regulatory capital deficits. When equity is consumed by provisions, banks must restrict new lending to solvent industrial clients.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnJ4Vk1TU18tZkJVc25mdTF1T0ZIakdhbWladU53NkJ4OXV3aGltYXZWN2RTRXlrd2dCWDRWY21HaXIzdEEwMjdmWUJLVlNmeTVoU1JiTFFFU1A1YXVvM0RXcmFmaHVabjdhaHpwU3BIZGVPR1ZjTm1veVJJMjBpSVBka2xzcVZmaDFhejZMMi1hVUdwRGphWkFMRUhaMkJXaWIxRXJuY2o?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Bangladesh and the European Union began preliminary discussions on a Free Trade Agreement to safeguard a $19 billion export market.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh is negotiating a zero-tax trade deal with Europe before losing its low-income country trade perks.</div>
+    <p class="why prose">Reported by Textile Today, Dhaka is seeking a Free Trade Agreement — a bilateral treaty that eliminates customs duties and non-tariff barriers between signatories. Bangladesh faces steep duty hikes in the EU after its 2026 graduation from Least Developed Country status. An agreement is essential to preserve price competitiveness against India and Vietnam.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>Textile Today</span>
+      <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNZFhScmZnclpqTHV2dUdJZmdfQWs1Rm14eENjalRTRmliVDVDMmpNNHQzU280ejJ1bGxfYkNXZTJBbE9vWldrNjZQdlZ2ODRuak1EQVlNQks4eHFiRGZlSUJSeWRKM2pLQnNXMUNaemtOaEhfaHRyZmF2d0dNM0dsbnZKRF81WVQyUi1WaGIySndiZE13bGsxekgyOEg?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>Surging liquefied natural gas import subsidies are draining budgetary funds intended for public development projects.</h3>
+    <div class="plain"><b>In plain English</b>Government spending on imported gas is so high that money is being diverted away from roads and schools.</div>
+    <p class="why prose">According to The Financial Express, rising energy purchase costs have widened the fiscal deficit — the net shortfall when government expenditures exceed tax revenues. Subsidising imported gas consumes scarce state cash that was budgeted for infrastructure development. If tariffs are raised to cover this shortfall, factory operating costs will climb immediately.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Financial Express</span>
+      <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNS0tJVTJXNXBjR2VWNnM0cWhKekp4THVzUGREQXZUbnFjekhiUS1DNXl3T1o3bDVMcHE1eEt3TjA1UndJUElZMVNxN3U0OTRBWW1HOENqNzRYSV9YWHNIVUtwa1dDU29QTEdadDdyYVRkUlNXR0EzejJyTkpQNzdXbnB4eThwNVhqMEdDSldrU01jNlNLTFB6X1haNzI3ckVfbEpN?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>The Bank of Japan raised its benchmark interest rate to 1.5%, marking a 31-year high to counter persistent domestic inflation.</h3>
+    <div class="plain"><b>In plain English</b>Japan increased borrowing costs to its highest rate in three decades, making global loans more expensive.</div>
+    <p class="why prose">Reported by The Financial Express, this policy rate hike further unwinds the global yen carry trade — where investors borrow cheap yen to purchase higher-yielding foreign assets. Higher Japanese interest rates increase the refinancing expense on sovereign bilateral debt owed to Japan. This trend tightens global liquidity and raises external commercial financing rates for developing nations.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0e7490">Global Macro</span>
+      <span>reaches Bangladesh indirectly</span>
+      <span>The Financial Express, Daily Times Of Bangladesh</span>
+      <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPZHk1ZGJmWFEtZk5XOS1qNkVmdjN3RU81NktqYk1ReXNqeUNDV0pobFRfTTFrZVI2SHlpNjF4V2sxTE1DT2pmaGNUVEJqMnpRbHlRSFhBS1VWcm5xS0xvVm11NG5Xa0ozeG5mOXV6N1cybm5yZ2V6S3RXUFdsSVNlTmlsOHVlUG82NkJ4V3BRZUZmQmxHZmVCV2ozbDlSSnVVVTl5TWZKUDZRYnpXdFRuSmlLMjliUzdSWHlnMUs4VklBdWpD0gHQAUFVX3lxTE5IeGgxR24yamMydzF3UHdfR1h6eGI4dmp0N19mdXpsbXE4UFM0YU5JMXdzcm9INUs3eTZEaS02cmJIdXhJNDZLclFUSUdYX1c1TDMyX0RjMkFCV2tBX01mdGo3aGdCa3ltdjVvVVFzd1k1X1lyNjJJMGFYaWt1TUtoNDVTY0FOLWFJUl82VllneTNmVnZRcTI1cXNMR2ZISVdGbDlSYVV0SFUzUFp3WXQ5Ni10cXN5cXJIZnh2VUdiRzZhQnZXLUNHcEVJZzluQkI?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Bangladesh RMG exports grew 4.61% between July and November, driven primarily by basic garments.</h3>
+    <div class="plain"><b>In plain English</b>Clothing exports climbed slightly over five months, but low-margin basic clothes made up most of the sales.</div>
+    <p class="why prose">According to Fibre2Fashion, export growth is reliant on basic apparel rather than higher-margin value-added garments. Operating margin — the percentage of revenue remaining after covering production costs — is thin in basic cotton clothing. Concurrently, international cotton futures surged 2.42% to 91.82 cents per pound, which will compress factory profitability.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>Fibre2Fashion</span>
+      <a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxQckdNUl90ckRFOVBPaGJJc2w0NmwwLW52Q2hMQUQwa0d4d3ZYNW9GUjZvcmt5MVBvaTgyQVFfTzVQajljNFdfa3JPYXhyWWg0N3phZ1hsRi10bFh0d29CRnFFMEpiYzBDMzRGbHBQN0hGX3FqZHlYVGlBLUYwSWRUZmdLMm1IR29qWUpUenIyMlIybi12WHV1SWNyOEdBN2R6djlDckJNTU5VcGFhOHVaWkg3Tkhlam1jLWxLRkRKWUVRX1JWaWYxZDB3UE1Zd0M4a1RwVQ?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>Crore-taka bank accounts grew by 3,918 over three months as wealthy balances increased by Tk 29,000 crore.</h3>
+    <div class="plain"><b>In plain English</b>The number of very large bank accounts grew quickly, concentrating bank savings among wealthy depositors.</div>
+    <p class="why prose">According to The Business Standard, deposit concentration — the share of total banking funds held by a tiny fraction of depositors — has escalated. This creates liquidity risk, which is the hazard that sudden withdrawals by a few large clients could destabilise a bank. Furthermore, it highlights income disparity while ordinary household savings face pressure from food inflation.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxPcTFEZTBuSVdqM1ZNbnBmbm5TblFUT01LNTN0Rk10ajhEUmFZY2lVOGRzakV2RnpyZUlvRko4a09Qd2VJamtxUlhpTjJGczU4NDY1TnFkU1JCU0kxTHhiM0NIZ1lzTFRZNTgxTlpoXzlXTmZsV1UtVjRkT1dJN1JnaDJVVEdBaW1ndG9pN3FDZXdMMnFMck5jbDVncXVLaWEwai01YzBR?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>BSEC raised the minimum trade size in the block market fivefold to Tk 50 lakh to curb manipulative retail trading.</h3>
+    <div class="plain"><b>In plain English</b>The stock regulator raised the minimum order size in the wholesale market to stop small traders manipulating prices.</div>
+    <p class="why prose">According to The Business Standard, the Bangladesh Securities and Exchange Commission tightened rules on the block market — a secondary trading platform where large volumes are negotiated off the main order book. Raising the threshold limits speculative retail churn in small-cap stocks. However, it may reduce secondary market liquidity for mid-sized institutional investors.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#b45309">DSE</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOSFplZEQ0X1U4ZjAwaUdzSnh0R2czMDhXWU5RSkg4SUNHUGVXMnVWWnBHWG9HRDJEQ2N3OFNzVlNORGdVanV0NTc4TEQxcUpxODNaQnYwZ1RaLXpxTmNIMU9Ba1NMclphSTY4SXE2ZS1DM3c1YWxhdmJxaTA5clk0dmVpZ0tUalRYWmJkQjBrZ25oYUJJU0FHMzNQVUFxQUNNSEllUG9MaHoydDFsakFFNGI5ejctUQ?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>Institutional investors reduced their holdings in 222 DSE-listed companies over the past five months.</h3>
+    <div class="plain"><b>In plain English</b>Professional fund managers sold off shares across more than two hundred listed companies over five months.</div>
+    <p class="why prose">Reported by The Business Standard, institutional divestment has left small-cap shares exposed to speculative retail volatility. Free float — the proportion of outstanding shares actively available to the public — became increasingly unanchored by informed capital. Without institutional buying support, overall stock market valuation multiples face sustained downward pressure.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#b45309">DSE</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxPSV9nT2c3dE8xdWpVQlg0Z0I0aHlWMDlTRjVYUmx4WlRud0MyS3o4TWhaaXZMa3czdTNSbTZlSW9yeWRiVFA3Y2pxczRwMERzQnZWOE9JOWJkd0RfY2psYTB4UTJrSlFTUVNzMzNYVWNKQjcwTkNJa1ZjMGQxTlFvZWpWWlpRTW4wbDk4ZGpXRXQtTC1lclAxS19fS2RiQl8ycDB2UXJvWXh1QzhzMGNnOC1NTUVFQ182dEE?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>Bangladesh Bank authorized commercial banks to centralise foreign currency transactions through specialised processing units.</h3>
+    <div class="plain"><b>In plain English</b>Banks can now process all overseas foreign currency transfers through single centralised headquarters teams.</div>
+    <p class="why prose">According to The Business Standard, centralising operations allows lenders to monitor foreign currency exposure in real time. Banks manage foreign exchange liquidity — the readily accessible stock of convertible currencies needed to settle import obligations. Streamlining operations reduces processing overhead, though it does not resolve the broader shortage of interbank dollars.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdjlYbjUyakFxanJWUXpreWw1MDV3Q0stWU9pLWtrempNOU00SWR6clJOaFFYV3dBWFJ1YUxPU2liN1Zkd1hYa2tXZllfU0ZJa1VtSkhLT01rdFlOeUp1bXJWSUZYemx3bTVwZVNnNXRCWnRQX2VENmZYVHR3YzRnZ3hhVmp6YTJnWEZ1UVc5T2ZnUk1xUExFQTgxOTFJdlhGbWM5cFFMVDNNMF92ejhSdHVDLU41LWsy?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>Bad debt provisioning drives regulatory intervention</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#2</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Pervasive loan defaults → required loan-loss provisions surge to Tk 10,700 crore → commercial bank capital reserves are depleted → Bangladesh Bank dissolves Padma Bank board and installs an administrator.</div>
+  <div class="sowhat prose"><b>So what</b>Credit availability will shrink as banks prioritize solvency and provisioning over new lending to corporate borrowers.</div>
+</article>
+<article class="card">
+  <h3>Energy subsidies strain national fiscal budget</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#4</span><span class="chip" style="--chip:#475569">#10</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">International LNG and fuel import bills escalate → state energy subsidies drain budgetary development allocations → commercial banks centralize FX processing to tightly monitor dollar cash flows.</div>
+  <div class="sowhat prose"><b>So what</b>Development project execution slows down, while import-dependent manufacturers face recurring gas shortages and higher future tariffs.</div>
+</article>
+<article class="card">
+  <h3>Institutional exit and regulatory tightening in Dhaka equities</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#8</span><span class="chip" style="--chip:#475569">#9</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Institutional investors cut equity holdings in 222 firms → trading shifts toward speculative retail churn in low-cap stocks → BSEC raises block trade minimum to Tk 50 lakh to curb off-market price manipulation.</div>
+  <div class="sowhat prose"><b>So what</b>Capital market liquidity will concentrate further into a narrow band of speculative stocks, raising risk for retail investors.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Bank resolution</h4>
+  <p>A structured government intervention to reorganize or safely shut down a failing bank without sparking a broader banking panic.</p>
+  <p>Bangladesh Bank initiated resolution procedures by dissolving Padma Bank&#x27;s board of directors and appointing an official administrator.</p><span class="stick">It is financial intensive care: regulators take the wheel so depositors do not run on the bank.</span>
+</div>
+<div class="term">
+  <h4>Loan-loss provisioning</h4>
+  <p>Money that a bank must set aside from its earnings to cover expected losses from unpaid loans.</p>
+  <p>Banks posted Tk 10,700 crore in first-half losses because required provisions wiped out all operating profits.</p><span class="stick">Provisions are an umbrella a bank buys today because it knows some borrowers will default tomorrow.</span>
+</div>
+<div class="term">
+  <h4>Free Trade Agreement (FTA)</h4>
+  <p>A treaty between countries that removes import tariffs and quotas on traded goods.</p>
+  <p>Bangladesh and the EU opened preliminary discussions on an FTA to protect garment sales ahead of LDC graduation.</p><span class="stick">An FTA keeps the tariff door open when preferential low-income country trade perks expire.</span>
+</div>
+<div class="term">
+  <h4>Block market</h4>
+  <p>A separate trading segment on the stock exchange where large quantities of shares are traded privately at negotiated prices.</p>
+  <p>BSEC raised the minimum trade size in the block market to Tk 50 lakh to prevent small retail manipulation.</p><span class="stick">The block market is wholesale trading; the main exchange floor is retail shopping.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 124.68</div>
+  <div style="margin-top:6px"><span class="down">-0.18%</span> <span class="muted">since 2026-12-16</span></div>
+  <p class="muted" style="margin-top:10px">LOW CONFIDENCE · 5 source(s) · spread 0.56 taka<br>currency-api 124.87, er-api 124.57, floatrates 124.68, fxratesapi 124.76, yahoo-live 124.30</p>
+  <p class="muted" style="margin-top:10px">⚠ Providers disagree by 0.56 taka (currency-api 124.87, er-api 124.57, floatrates 124.68, fxratesapi 124.76, yahoo-live 124.30). Report the taka as approximate. Do not quote a precise level and do not make predictions keyed to a threshold this spread could cross.</p>
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">106.29</td>
+<td class="num up">+0.23%</td>
+<td class="num up">+0.74%</td>
+<td class="num up">+2.30%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.31</td>
+<td class="num up">+0.02%</td>
+<td class="num down">-0.08%</td>
+<td class="num down">-1.25%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0669</td>
+<td class="num down">-0.58%</td>
+<td class="num down">-1.08%</td>
+<td class="num down">-2.95%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">4.979</td>
+<td class="num up">+0.16%</td>
+<td class="num up">+1.97%</td>
+<td class="num down">-1.72%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">91.82</td>
+<td class="num up">+2.42%</td>
+<td class="num down">-0.62%</td>
+<td class="num up">+20.90%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">90.02</td>
+<td class="num up">+0.40%</td>
+<td class="num up">+6.19%</td>
+<td class="num down">-2.13%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.571</td>
+<td class="num down">-1.00%</td>
+<td class="num down">-10.07%</td>
+<td class="num up">+9.27%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">550.5</td>
+<td class="num down">-0.36%</td>
+<td class="num up">+2.95%</td>
+<td class="num down">-4.80%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,271.25</td>
+<td class="num up">+0.93%</td>
+<td class="num up">+0.55%</td>
+<td class="num up">+5.28%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,677.9</td>
+<td class="num down">-1.52%</td>
+<td class="num down">-1.76%</td>
+<td class="num down">-0.21%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,301.33</td>
+<td class="num up">+1.46%</td>
+<td class="num up">+3.33%</td>
+<td class="num up">+1.75%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">24,888.18</td>
+<td class="num up">+1.92%</td>
+<td class="num up">+5.51%</td>
+<td class="num up">+4.23%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">49,574.63</td>
+<td class="num up">+1.23%</td>
+<td class="num up">+1.19%</td>
+<td class="num up">+0.97%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,684.8</td>
+<td class="num up">+0.84%</td>
+<td class="num down">-0.98%</td>
+<td class="num up">+1.27%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">60,482.35</td>
+<td class="num up">+1.20%</td>
+<td class="num up">+5.07%</td>
+<td class="num up">+2.47%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,006.64</td>
+<td class="num up">+0.61%</td>
+<td class="num down">-0.99%</td>
+<td class="num down">-5.53%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">83,654.4</td>
+<td class="num up">+0.08%</td>
+<td class="num down">-1.12%</td>
+<td class="num up">+1.98%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">17.39</td>
+<td class="num down">-14.67%</td>
+<td class="num down">-25.20%</td>
+<td class="num down">-29.19%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — International cotton futures traded at 91.82 cents per pound on 19 December 2026, breaking above the 91.50 cents threshold.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Underestimated commodity momentum; cotton gained 2.42% in a single session, driven by global supply tightness despite subdued apparel consumption.</p>
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — Brent crude closed at $90.02 per barrel on 19 December 2026, rising well above the $87.00 price ceiling.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Failed to anticipate winter heating demand and geopolitical risk premiums that drove a 6.19% weekly surge in crude benchmarks.</p>
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>International cotton futures will remain above 89.50 cents per pound over the next 5 trading sessions.</b>
+    <p>Strong upward momentum and a 20.9% monthly rally have established firm technical support near 90 cents.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>Brent crude futures will close above $87.50 per barrel across the next 7 calendar days.</b>
+    <p>Winter energy demand and tightening physical supplies provide strong baseline support above $88 per barrel.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>The US 10-Year Treasury yield will remain above 4.85% over the next 7 calendar days.</b>
+    <p>Persistent US inflation readings and resilient economic indicators keep long-term benchmark yields anchored near 4.98%.</p>
+    <div class="badge">judged in 7 days · Global Macro</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">69.9%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 146 correct, 63 wrong,
+    0 partial, 21 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Bangladesh Bank takes direct control of Padma Bank as bad loans hit crisis levels.
+
+Regulators dissolved Padma Bank&#x27;s board today and appointed an administrator.
+
+Commercial banks across the country lost Tk 10,700 crore in the first half of the year.
+
+Setting aside cash for bad debts wiped out profits across the sector.
+
+At the same time, global cotton prices jumped to 91.82 cents, squeezing garment factories.
+
+Banking balance sheets are shrinking just as factory input costs begin to rise.
+
+#BangladeshEconomy #BankingCrisis #PadmaBank #DhakaBusiness</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 19 Dec 2026, 19:29 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Bank resolution", "plain": "A structured government intervention to reorganize or safely shut down a failing bank without sparking a broader banking panic."}, {"term": "Loan-loss provisioning", "plain": "Money that a bank must set aside from its earnings to cover expected losses from unpaid loans."}, {"term": "Free Trade Agreement (FTA)", "plain": "A treaty between countries that removes import tariffs and quotas on traded goods."}, {"term": "Block market", "plain": "A separate trading segment on the stock exchange where large quantities of shares are traded privately at negotiated prices."}];
+window.__POST__ = "Bangladesh Bank takes direct control of Padma Bank as bad loans hit crisis levels.\n\nRegulators dissolved Padma Bank's board today and appointed an administrator.\n\nCommercial banks across the country lost Tk 10,700 crore in the first half of the year.\n\nSetting aside cash for bad debts wiped out profits across the sector.\n\nAt the same time, global cotton prices jumped to 91.82 cents, squeezing garment factories.\n\nBanking balance sheets are shrinking just as factory input costs begin to rise.\n\n#BangladeshEconomy #BankingCrisis #PadmaBank #DhakaBusiness\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
