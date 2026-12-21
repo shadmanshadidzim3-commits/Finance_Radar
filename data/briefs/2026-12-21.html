@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-21</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Monday, 21 December 2026</h1>
+  <div class="meta">188 stories from 25 sources ·
+    100 Bangladesh · 85 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Over 25 Bangladeshi banks just shut down mobile apps and online banking.</p>
+  <ol class="flash"><li>Most major banks shut down their mobile apps and online services today after warnings that hackers were targeting customer accounts.</li><li>The country&#x27;s biggest mobile money app blocked transfers to and from bank accounts to stop hackers from stealing money.</li><li>The central bank made borrowing cheaper for banks to encourage companies to take loans and expand business activity.</li><li>Clothing export revenue ticked up slightly because factories sold more basic, cheap clothes abroad.</li><li>European retailers are paying 6% less per garment than they did last year, squeezing local factory profits.</li></ol>
+  <div class="stats"><div class="stat"><b>Brent Crude</b><span class="down">-2.27%</span></div><div class="stat"><b>Nasdaq Composite</b><span class="up">+1.92%</span></div><div class="stat"><b>Nikkei 225</b><span class="up">+1.58%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a day of technological and balance sheet confrontation in Dhaka&#x27;s financial sector. Over twenty-five commercial banks and bKash suspended or curbed digital services following AI-driven cyberattack threats, paralyzing consumer electronic payments and testing the operational resilience of Bangladesh&#x27;s banking infrastructure. Simultaneously, the state reinforced a hard budget constraint by pledging an end to commercial bank bailouts, forcing lenders to directly seize pledged sponsor shares to recover defaulted debts.</p><p>What changed versus recent sessions is the shift from managing structural bank insolvency to defending basic payment rails. Recent notes tracked the liquidation of Padma Bank and aggregate commercial bank losses of Tk 10,700 crore. Today&#x27;s cybersecurity lockdown proves that operational risks can halt day-to-day liquidity just as effectively as capital shortfalls. Concurrently, export data confirmed that while garment shipments grew 4.61%, unit prices in Europe fell nearly 6%, eroding corporate profit margins.</p><p>What to watch next is whether commercial banks restore full digital access within forty-eight hours without recording direct customer balance losses. The single number that will tell you if external foreign exchange stability is holding is the corroborated USD/BDT interbank rate, which closed today at Tk 124.93 per dollar across five independent providers.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Moral hazard in banking</h3>
+    <div class="prose"><p>Moral hazard occurs when an economic actor takes greater risks because the negative consequences of those risks will be absorbed by a third party. In banking, when commercial bank owners know that the government or central bank will always inject public tax funds to prevent insolvency, they have strong incentives to issue reckless loans to connected parties. They pocket the interest during good years and pass the bad debts to taxpayers during bad years. Ending state bailouts eliminates this subsidy for bad management, forcing depositors, equity holders, and bank directors to monitor credit quality rigorously.</p></div>
+    <div class="quiz"><b>Test yourself</b>Why does guaranteeing complete government bailouts for failing commercial banks actually make future bank failures more likely rather than less?</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Twenty-five commercial banks suspended or restricted digital banking services following widespread fears of an AI-driven cyberattack.</h3>
+    <div class="plain"><b>In plain English</b>Most major banks shut down their mobile apps and online services today after warnings that hackers were targeting customer accounts.</div>
+    <p class="why prose">The sudden digital blackout highlights acute operational risk — the risk of financial loss resulting from failed internal processes, people, or external technological threats. State-owned Sonali Bank and private lenders slashed transfer limits or cut off app portals entirely. This paralysis freezes daily commerce, blocks payroll runs, and exposes institutional gaps in domestic cyber resilience.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/news/customers-lose-digital-access-25-banks-curb-services-precaution-4365911" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>bKash suspended five banking integration services, halting app-based bank transfers and inward remittances over cyberattack risks.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s biggest mobile money app blocked transfers to and from bank accounts to stop hackers from stealing money.</div>
+    <p class="why prose">Mobile financial services, or MFS — digital networks enabling cash transfers via phones — serve as the transactional backbone for low-income households and garment worker salaries. Severing the bridge between bank deposits and mobile wallets chokes real-time consumer liquidity. It also stalls formal remittance collection at a moment when foreign currency inflows are urgently needed.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>Prothom Alo English, bdnews24.com, Textile Today</span>
+      <a href="https://en.prothomalo.com/business/local/qp9t1jde2d" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Bangladesh Bank lowered its policy repo rate to 9.5% to stimulate private sector credit growth, according to state news agency BSS.</h3>
+    <div class="plain"><b>In plain English</b>The central bank made borrowing cheaper for banks to encourage companies to take loans and expand business activity.</div>
+    <p class="why prose">The policy repo rate is the benchmark interest rate at which commercial banks borrow short-term liquidity from the central bank, setting the baseline for all lending costs. Cutting the rate aims to revive private credit growth, which sank to a historic low of 4.09%. However, single-outlet reporting by BSS requires confirmation before treating this easing as fully operational.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>Bangladesh Sangbad Sangstha (BSS)</span>
+      <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxPY1RTUHlQTVo2T3JpVFE5d0doQWhlaFBNZ3hNdDNrQ2lrWVZGX3hhbFBlLVpSMkd0dC0zWjQ2azFBQkRxWXl4ekFGWnVOa3ByZklMeWZOYnVJaUQtc3kyV3hic25JT2ppSnVUNHo3eVZGU0NsZ3l5TG9KOG1kSVRhSGRicXlsUmJlZHJSTjlmTUZZWUhhamtCV1FTYTczbHFELXdhWDRNNnE?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>Bangladesh readymade garment exports grew 4.61% to $16.87 billion, driven predominantly by volume shipments of basic garments.</h3>
+    <div class="plain"><b>In plain English</b>Clothing export revenue ticked up slightly because factories sold more basic, cheap clothes abroad.</div>
+    <p class="why prose">Garments generate over 80% of Bangladesh&#x27;s gross merchandise export receipts. Relying on basic clothing items rather than value-added apparel exposes manufacturers to fierce price competition from regional rivals like Vietnam and India. Growth in physical shipment volume without a corresponding rise in value per item leaves factory margins extremely vulnerable to cotton and wage cost inflation.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>Textile Today</span>
+      <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQVmR4UkNJdzUydkk0UEVfMnljZEVGdms1TVlMd2ZmRnl2TzF3dzNmM09xc1J3VFRqd1pFWTZMaS0wSUoyOXZDX3ZKQ21BczVuUVl1akVoalFaVHhleGNITXJWQnJnV2gya3FNMWNoYkNQUzdpS3VvZ2lSSUJiS0M2bVI2SE1SblRIWHVHQl8zcjhDVmxvb1BKX2pGZ1NzbE4tWGYwLVcwZw?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Unit prices of Bangladeshi apparel in the European Union fell nearly 6% over ten months, according to The Business Standard.</h3>
+    <div class="plain"><b>In plain English</b>European retailers are paying 6% less per garment than they did last year, squeezing local factory profits.</div>
+    <p class="why prose">This decline reflects unit value realization compression — a drop in the average dollar price received per garment shipped. Because the European Union buys over half of Bangladesh&#x27;s clothing exports, deflationary pricing directly shrinks net foreign currency inflows. Exporters face shrinking gross operating margins at the exact time when input costs like imported cotton remain elevated.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxOY1FIRENLYTB0MkRKeHFJaENUZlFJMFlDYzM2RGV4X0NNd2xqWnZOUEIyTEs1cUZXQlE3RTVVUnNzRFRxR0RpMDVmdXU0QkoyYkVLckdxVDJJN1NNQnBPTVFBSTQ5MEwxYjFIWDU0VDFMTFhRamp5UEoySllmTmNHRGktaDJFZ0l3WkxDUTByb2R1UnJVZUxoYWdTalNBM3lqQzgw?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Annual Development Programme implementation dropped to a five-year low of 9.65% in July–November FY27, spending Tk 29,812 crore.</h3>
+    <div class="plain"><b>In plain English</b>The government is building roads, bridges, and power projects at the slowest pace seen in five years.</div>
+    <p class="why prose">The Annual Development Programme, or ADP, represents the government&#x27;s capital expenditure — funds dedicated to building productive physical infrastructure. A five-year low in ADP execution signals administrative gridlock and freezes cash injections into construction, engineering, and manufacturing. It slows overall gross domestic product growth while stalling foreign development loan disbursements.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard, Traders Union</span>
+      <a href="https://www.tbsnews.net/economy/adp-implementation-falls-five-year-low-965-july-nov-1639241" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>The DSE approved the off-market transfer of 8.2 lakh pledged shares of Navana CNG and Aftab Automobiles to City Bank to settle unpaid loans.</h3>
+    <div class="plain"><b>In plain English</b>A bank seized company shares put up as security after business owners failed to pay back their bank loans.</div>
+    <p class="why prose">This transaction represents collateral enforcement — the legal process where a lender liquidates pledged borrower assets to recover non-performing loans. Transferring sponsor equity directly to City Bank outside the trading floor resolves bad debts without triggering immediate secondary market price crashes. It signals that commercial banks are finally moving to seize promoter assets to repair their impaired balance sheets.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#475569">Corporate</span><span class="tick">CITYBANK NAVANACNG AFTABAUTO</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard, The Financial Express</span>
+      <a href="https://www.tbsnews.net/economy/stocks/dse-approves-transfer-82-lakh-navana-cng-aftab-automobiles-shares-city-bank-1638641" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Finance adviser Rashed Al Mahmud Titumir pledged an end to state-funded bank bailouts to halt the moral hazard of covering private defaults.</h3>
+    <div class="plain"><b>In plain English</b>The interim government announced it will stop using public tax money to rescue mismanaged and bankrupt private banks.</div>
+    <p class="why prose">Bailouts create severe moral hazard — a condition where lenders and borrowers take excessive risks because they expect the state to absorb their ultimate losses. Ending state recapitalisation forces troubled commercial banks to absorb bad debt through their own capital or face liquidation. This accelerates the consolidation of weak lenders while protecting public finances from compounding fiscal liabilities.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>Daily Voice Of Asia, Bangladesh Sangbad Sangstha (BSS), The New Nation</span>
+      <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNd0I0c3FyUlI1QjVNTFZQanZ6OXpvclVTVFpRMlducHpBSW5zdjJOYjNXZEFoaEFkOUhXdC0zdjJmUno2NW8zWnRFeWNPLUZmbU9vZ2FRbHBxNEVOSzZvdGFnZm10bW1LV3RJSTI3SFEtVWt1Q05WYU1NWWlOSVpQLWJCSWZRWFQ5dUZYa1A2TTFGVy1z?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>Bangladesh Bank ordered commercial banks to allocate 35% of total lending portfolios to small and medium enterprises by 2027.</h3>
+    <div class="plain"><b>In plain English</b>The central bank told lenders they must steer over a third of their loans to small businesses instead of large conglomerates.</div>
+    <p class="why prose">This policy enforces credit rationing — allocating bank lending via regulatory quotas rather than pure market demand. Capping corporate lending at 45% forces commercial banks to diversify away from giant business groups that hold most non-performing loans. If enforced, it reallocates domestic credit toward higher-employment cottage, micro, small, and medium enterprises (CMSMEs).</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/economy/banking/bb-governor-urges-banks-allocate-35-loans-cmsmes-2027-1638401" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>A CPD study revealed that political rivalries and vested interests have stalled key reforms, including the 33-year-delayed NBR restructuring.</h3>
+    <div class="plain"><b>In plain English</b>A new research study shows powerful political groups are blocking essential tax and banking reforms needed to fix the economy.</div>
+    <p class="why prose">The bifurcation of the National Board of Revenue (NBR) separates tax policymaking from revenue collection, a core structural reform mandated under Bangladesh&#x27;s IMF programme. Delaying this split along with Basel III capital adequacy standards leaves the tax-to-GDP ratio depressed below 8%. It keeps the sovereign heavily dependent on costly domestic bank borrowing to fund the budget deficit.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://www.tbsnews.net/node/1638036" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>Payment Rail Shutdown Threatens RMG Payrolls</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#2</span><span class="chip" style="--chip:#475569">#4</span><span>strong link</span>
+  </div>
+  <div class="chain prose">AI cyberattack warnings trigger defensive shutdowns → 25 commercial banks suspend digital channels → bKash disables bank-to-wallet transfer rails → garment factory management faces delayed digital payroll distributions → factory operational friction increases.</div>
+  <div class="sowhat prose"><b>So what</b>Garment exporters relying on digital MFS disbursals face severe operational logjams that could trigger worker unrest during year-end production cycles.</div>
+</article>
+<article class="card">
+  <h3>Basic Garment Volume Surge Masking Unit Realization Collapse</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#4</span><span class="chip" style="--chip:#475569">#5</span><span>strong link</span>
+  </div>
+  <div class="chain prose">EU retail apparel demand softens → European buyers negotiate 5.8% lower unit prices → Bangladesh RMG exporters compensate by shipping higher volume of basic garments → gross operating margins compress despite a 4.61% headline export revenue gain.</div>
+  <div class="sowhat prose"><b>So what</b>Investors cannot judge sector health by headline export revenue alone; unit pricing erosion squeezes operating cash flow across listed textile mills.</div>
+</article>
+<article class="card">
+  <h3>No-Bailout Policy Accelerates Collateral Enforcement</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#7</span><span class="chip" style="--chip:#475569">#8</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Interim government pledges an end to state bank bailouts → capital-deficient lenders can no longer expect fiscal recapitalisation → banks enforce pledged promoter equity → sponsor shares of Navana CNG and Aftab Automobiles transfer to City Bank.</div>
+  <div class="sowhat prose"><b>So what</b>Promoter-directors who leveraged pledged equity face direct asset seizures, shifting corporate governance power toward institutional creditors.</div>
+</article>
+<article class="card">
+  <h3>Fiscal Execution Paralysis Forces Monetary Easing</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#3</span><span class="chip" style="--chip:#475569">#6</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Development budget implementation plunges to a 5-year low of 9.65% → public infrastructure spending stalls → domestic commercial demand stagnates → Bangladesh Bank cuts policy repo rate to 9.5% to inject monetary momentum.</div>
+  <div class="sowhat prose"><b>So what</b>If confirmed, the central bank is acting alone to stimulate GDP growth because fiscal machinery is failing to execute its capital spending budget.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Operational risk</h4>
+  <p>The danger of losing money because of computer breakdowns, human error, fraud, or cyberattacks rather than bad investments.</p>
+  <p>Twenty-five commercial banks suspended digital services today to guard against external cyber intrusion.</p><span class="stick">Credit risk is a borrower failing to pay you; operational risk is the bank&#x27;s own pipes breaking.</span>
+</div>
+<div class="term">
+  <h4>Policy repo rate</h4>
+  <p>The benchmark interest rate a central bank charges commercial lenders when they borrow money overnight.</p>
+  <p>State media reported that Bangladesh Bank cut this rate to 9.5% to encourage private business lending.</p><span class="stick">It is the base wholesale cost of money across the entire financial system.</span>
+</div>
+<div class="term">
+  <h4>Unit value realization</h4>
+  <p>The actual dollar revenue a manufacturer receives for each individual physical item exported.</p>
+  <p>Bangladeshi apparel export volumes grew, but the unit value received per garment in Europe dropped by nearly 6%.</p><span class="stick">Selling more shirts means little if each shirt sells for significantly less.</span>
+</div>
+<div class="term">
+  <h4>Moral hazard</h4>
+  <p>When people or banks take reckless risks because they know someone else will pay the bill if they fail.</p>
+  <p>The finance adviser pledged an end to state bailouts specifically to stop banks from making reckless loans expecting government rescue.</p><span class="stick">If the government always bails out the boat, the captain never bothers fixing the leak.</span>
+</div>
+<div class="term">
+  <h4>Collateral enforcement</h4>
+  <p>The legal action a bank takes to seize and sell pledged borrower assets when loans go unpaid.</p>
+  <p>City Bank acquired 8.2 lakh pledged shares of Navana CNG and Aftab Automobiles to settle unpaid debt.</p><span class="stick">When promises fail, the lender takes the collateral pledged in the contract.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 124.93</div>
+  <div style="margin-top:6px"><span class="up">+0.20%</span> <span class="muted">since 2026-12-20</span></div>
+  <p class="muted" style="margin-top:10px">verified across 5 sources · spread 0.34 taka<br>currency-api 124.93, er-api 125.01, floatrates 124.68, fxratesapi 124.99, yahoo-live 124.86</p>
+  
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">106.15</td>
+<td class="num down">-0.13%</td>
+<td class="num up">+0.22%</td>
+<td class="num up">+1.75%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.36</td>
+<td class="num up">+0.07%</td>
+<td class="num down">-0.02%</td>
+<td class="num down">-0.34%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0708</td>
+<td class="num down">-0.21%</td>
+<td class="num down">-0.72%</td>
+<td class="num down">-2.40%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">4.979</td>
+<td class="num up">+0.16%</td>
+<td class="num up">+1.97%</td>
+<td class="num down">-1.72%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">91.08</td>
+<td class="num down">-0.81%</td>
+<td class="num up">+0.10%</td>
+<td class="num up">+17.48%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">80.96</td>
+<td class="num down">-0.36%</td>
+<td class="num up">+4.44%</td>
+<td class="num up">+0.99%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">87.98</td>
+<td class="num down">-2.27%</td>
+<td class="num up">+3.77%</td>
+<td class="num down">-1.56%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.533</td>
+<td class="num down">-1.06%</td>
+<td class="num down">-10.31%</td>
+<td class="num up">+10.96%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">557.75</td>
+<td class="num up">+1.32%</td>
+<td class="num up">+5.48%</td>
+<td class="num down">-3.34%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,657.0</td>
+<td class="num down">-0.57%</td>
+<td class="num down">-0.88%</td>
+<td class="num up">+0.15%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,301.33</td>
+<td class="num up">+1.46%</td>
+<td class="num up">+3.33%</td>
+<td class="num up">+1.75%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">24,888.18</td>
+<td class="num up">+1.92%</td>
+<td class="num up">+5.51%</td>
+<td class="num up">+4.23%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">49,574.63</td>
+<td class="num up">+1.23%</td>
+<td class="num up">+1.19%</td>
+<td class="num up">+0.97%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,715.19</td>
+<td class="num up">+0.28%</td>
+<td class="num down">-0.40%</td>
+<td class="num up">+2.24%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">61,438.76</td>
+<td class="num up">+1.58%</td>
+<td class="num up">+4.70%</td>
+<td class="num up">+4.76%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,214.8</td>
+<td class="num up">+0.95%</td>
+<td class="num down">-0.53%</td>
+<td class="num down">-0.75%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">83,277.82</td>
+<td class="num down">-0.45%</td>
+<td class="num down">-1.57%</td>
+<td class="num up">+1.02%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">17.57</td>
+<td class="num up">+1.04%</td>
+<td class="num down">-28.61%</td>
+<td class="num down">-34.00%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — No formal full float was implemented, and the corroborated median USD/BDT rate on 21 December stands at Tk 124.93 across five independent providers, well below the Tk 126.00 threshold.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Assumed central bank authorities would surrender currency management to a clean float within a fixed window, underestimating their willingness to use administrative caps and moral suasion to keep interbank quotes anchored.</p>
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>The corroborated median USD/BDT exchange rate will remain below Tk 125.40 across the next 7 calendar days.</b>
+    <p>High-confidence median quotes stabilized at Tk 124.93 today with a tight 0.34 taka spread, and central bank administrative caps continue to anchor interbank settlement rates.</p>
+    <div class="badge">judged in 7 days · FX</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>Brent crude futures will close below $91.00 per barrel over the next 7 calendar days.</b>
+    <p>Brent fell 2.27% today to $87.98 per barrel and has dropped 1.56% over the past month, reflecting persistent weakness in global manufacturing demand.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>International cotton futures will close above 89.00 cents per pound over the next 5 trading sessions.</b>
+    <p>Although cotton eased 0.81% today to 91.08 cents per pound, it maintains a strong 17.48% monthly gain underpinned by regional physical supply tightness.</p>
+    <div class="badge">judged in 5 days · Commodities</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">69.5%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 146 correct, 64 wrong,
+    0 partial, 25 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Over 25 Bangladeshi banks just shut down mobile apps and online banking.
+
+Cyberattack fears forced lenders and bKash to restrict digital transfers today.
+At the same time, garment export prices in Europe fell 6%, squeezing factory profits.
+And the government declared an end to taxpayer bailouts for failing banks.
+When banks enforce collateral, shareholders pay the bill.
+
+Digital banking convenience is fragile, and the era of easy bank bailouts in Bangladesh is ending.
+
+#BangladeshEconomy #BankingCrisis #CyberSecurity #RMGExport #Dhaka</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 21 Dec 2026, 18:16 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Operational risk", "plain": "The danger of losing money because of computer breakdowns, human error, fraud, or cyberattacks rather than bad investments."}, {"term": "Policy repo rate", "plain": "The benchmark interest rate a central bank charges commercial lenders when they borrow money overnight."}, {"term": "Unit value realization", "plain": "The actual dollar revenue a manufacturer receives for each individual physical item exported."}, {"term": "Moral hazard", "plain": "When people or banks take reckless risks because they know someone else will pay the bill if they fail."}, {"term": "Collateral enforcement", "plain": "The legal action a bank takes to seize and sell pledged borrower assets when loans go unpaid."}];
+window.__POST__ = "Over 25 Bangladeshi banks just shut down mobile apps and online banking.\n\nCyberattack fears forced lenders and bKash to restrict digital transfers today.\nAt the same time, garment export prices in Europe fell 6%, squeezing factory profits.\nAnd the government declared an end to taxpayer bailouts for failing banks.\nWhen banks enforce collateral, shareholders pay the bill.\n\nDigital banking convenience is fragile, and the era of easy bank bailouts in Bangladesh is ending.\n\n#BangladeshEconomy #BankingCrisis #CyberSecurity #RMGExport #Dhaka\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
