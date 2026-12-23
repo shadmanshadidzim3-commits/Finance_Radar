@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-23</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Wednesday, 23 December 2026</h1>
+  <div class="meta">202 stories from 26 sources ·
+    109 Bangladesh · 93 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">The &#x27;Street Dollar&#x27; just hit Tk 131.</p>
+  <ol class="flash"><li>Most banks hit by recent hackers still have their computer systems turned off, making it hard for people to use apps or move money.</li><li>The price of cash dollars in the street jumped to 131 taka because new rules made it harder to deposit foreign cash.</li><li>Global oil prices dropped sharply, which could help the government save money on fuel imports and reduce electricity costs.</li><li>Bangladesh is struggling to buy fuel because sellers are asking for extra fees that the government doesn&#x27;t want to pay.</li><li>Investment banks can now use special accounts to help foreigners buy and sell shares in the local stock market more easily.</li></ol>
+  <div class="stats"><div class="stat"><b>Natural Gas</b><span class="down">-11.15%</span></div><div class="stat"><b>Brent Crude</b><span class="down">-6.02%</span></div><div class="stat"><b>WTI Crude</b><span class="down">-3.49%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a day of severe operational friction, where the physical reality of a cyberattack collided with the administrative reality of a dollar shortage. While the interbank Taka remained relatively stable at Tk 125.14, the open market exploded to Tk 131. This 4.7% premium is a direct result of central bank policies that have inadvertently choked the supply of physical cash by demanding customs paperwork for small deposits.</p><p>What changed today is the admission of the scale of the cyberattack. With 13 out of 14 targeted institutions reporting total server shutdowns, we are no longer looking at a minor glitch but a systemic failure of digital banking infrastructure. This has paralyzed bKash integrations and bank transfers, effectively freezing a significant portion of the domestic economy&#x27;s velocity of money.</p><p>Watch the fuel import deadlock next. Global Brent prices have handed Bangladesh a gift by dropping to $88, but if the government cannot agree on premiums with suppliers, the country will face power shortages despite the lower global costs. The one number to track is the kerb market spread: if it stays above Tk 5.00, expect remittance inflows to shift further toward informal hundi channels.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>The Kerb Market Premium</h3>
+    <div class="prose"><p>This creates a &#x27;premium.&#x27; If the premium is high (like today&#x27;s Tk 6.00 gap), it encourages &#x27;Hundi.&#x27; This is an informal system where a worker in Dubai gives dollars to an agent there, and the agent&#x27;s partner in Dhaka gives Taka to the worker&#x27;s family. The dollars never actually enter Bangladesh&#x27;s reserves, which hurts the country&#x27;s ability to pay for imports.</p><p>This creates a &#x27;premium.&#x27; If the premium is high (like today&#x27;s Tk 6.00 gap), it encourages &#x27;Hundi.&#x27; This is an informal system where a worker in Dubai gives dollars to an agent there, and the agent&#x27;s partner in Dhaka gives Taka to the worker&#x27;s family.</p></div>
+    <div class="quiz"><b>Test yourself</b>If the interbank rate is Tk 125 and the kerb rate is Tk 131, why would a migrant worker prefer to send money via Hundi instead of a bank? Answer: Because the Hundi agent offers a rate closer to the Tk 131 kerb price, giving the family more Taka for every dollar.</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Digital banking remains paralyzed as 13 out of 14 cyberattack-hit institutions report server outages.</h3>
+    <div class="plain"><b>In plain English</b>Most banks hit by recent hackers still have their computer systems turned off, making it hard for people to use apps or move money.</div>
+    <p class="why prose">The outage threatens financial stability and revenue collection as digital payment rails—the infrastructure used to move money electronically—remain broken. Bangladesh Bank reports that 13 institutions suffered total server shutdowns, forcing a reliance on manual processing that cannot handle modern transaction volumes.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>the daily star</span>
+      <a href="https://www.thedailystar.net/business/news/13-14-cyberattack-hit-institutions-had-servers-down-bangladesh-bank-4367741" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Open market dollar rates hit Tk 131 as new central bank curbs squeeze cash supply.</h3>
+    <div class="plain"><b>In plain English</b>The price of cash dollars in the street jumped to 131 taka because new rules made it harder to deposit foreign cash.</div>
+    <p class="why prose">The kerb market—the informal market for physical cash—is seeing a massive premium over the interbank rate of Tk 125.14. This divergence is driven by a new requirement for customs declarations on all foreign currency deposits, which has discouraged cash inflows into the formal banking system.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>the business standard</span>
+      <a href="https://www.tbsnews.net/economy/banking/open-market-dollar-crosses-tk131-bb-curb-squeezes-cash-supply-1640591" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Brent crude futures plunged 6.02% to $88.25, offering potential relief for Bangladesh&#x27;s import bill.</h3>
+    <div class="plain"><b>In plain English</b>Global oil prices dropped sharply, which could help the government save money on fuel imports and reduce electricity costs.</div>
+    <p class="why prose">As a net energy importer, Bangladesh benefits from lower Brent prices through a reduced current account deficit—the measurement of a country&#x27;s trade where it spends more than it earns. This drop could lower the subsidy burden on the national budget if sustained.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#a16207">Commodities</span>
+      <span>reaches Bangladesh indirectly</span>
+      <span>packet data</span>
+      
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>Fuel imports hit a deadlock as suppliers demand higher premiums for shipments.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh is struggling to buy fuel because sellers are asking for extra fees that the government doesn&#x27;t want to pay.</div>
+    <p class="why prose">The disagreement over the premium—the extra cost paid above the benchmark price to cover shipping and risk—threatens energy security. If shipments are delayed, it could lead to power outages and reduced industrial output for factories.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>daily times of bangladesh</span>
+      <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9fZkNaX1ZRVzBEbGVJSklGZ04xa2ZrSFVHVGs2ZkliQnBrbHhJUndoM0U3SmJLOUxMVFpWZHhGUDM2M09KM2h2aWRWalJ5bUlUYTQtZmlxaFdBNGVBVnhKbEgyWWhucVU?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Bangladesh Bank allows merchant banks to use NITAs to facilitate foreign investment.</h3>
+    <div class="plain"><b>In plain English</b>Investment banks can now use special accounts to help foreigners buy and sell shares in the local stock market more easily.</div>
+    <p class="why prose">By allowing transactions through Non-Resident Investor’s Taka Accounts (NITAs), the regulator is trying to improve capital account convertibility—the ease with which local currency can be swapped for foreign currency for investment. This aims to reverse the trend of foreign capital exiting the Dhaka Stock Exchange.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>the daily star</span>
+      <a href="https://www.thedailystar.net/business/economy/news/bb-lets-merchant-banks-transact-through-nitas-4367341" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Padma Bank customers launch street protests demanding the return of their deposits.</h3>
+    <div class="plain"><b>In plain English</b>People who kept money at Padma Bank are protesting in public because they cannot withdraw their savings.</div>
+    <p class="why prose">This is a visible sign of a liquidity crisis—a situation where a bank does not have enough cash to meet immediate withdrawal demands. Public protests damage trust in the entire banking sector and can lead to contagion, where healthy banks face panic withdrawals.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>the daily star</span>
+      <a href="https://www.thedailystar.net/business/news/padma-bank-customers-protest-demand-return-deposits-4367651" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>Selim Barkat appointed as new Chairman of the Dhaka Stock Exchange.</h3>
+    <div class="plain"><b>In plain English</b>A new leader has been chosen to run the country&#x27;s main stock market after the previous one resigned.</div>
+    <p class="why prose">Leadership changes at the DSE are critical for governance reform during a period of low investor confidence. The new chairman must oversee the DSE&#x27;s ambitious plan to grow market capitalization—the total value of all listed companies—to $200 billion by 2031.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#b45309">DSE</span>
+      <span>hits Bangladesh directly</span>
+      <span>barta 24, the financial express</span>
+      <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTFBzQXE4WlR0Nldld3NDOWRyRHpvTFlmNEZLS1RYVGdyemsxNmd0alQ0dHJYQnZ6NmNQYjFYTHJxaW56MXRXZWZGb2p3VWxjR1NRSS04eUdtQlo2ZE04NnBudkdYMi0?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Japan-Bangladesh trade deal could safeguard $1.17 billion in garment exports.</h3>
+    <div class="plain"><b>In plain English</b>A new trade agreement with Japan could save our clothing exporters $109 million in taxes every year.</div>
+    <p class="why prose">The Economic Partnership Agreement (EPA) is vital as Bangladesh prepares to graduate from Least Developed Country (LDC) status. Without an EPA, garment exports would face higher tariffs—taxes on imported goods—making them less competitive against rivals like Vietnam.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>background context</span>
+      <span>textile today</span>
+      <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNRWFQaXdGR2VDNl9vMld4aUJ4bmZaRy1zOS00aF9BN3N0MGx1R2JhWmYtQlJRcXFTV21mSVcyS2E1VzR5VFFlS0lsYVEzLV85N1hkZW1KTkhwVTdWcTZKYVl0SmZGSXUxMkUtUzRicVRBUUswcmxMRXA2VGpxbTlGN1hSamtMMmlWMlRuTU9lT2NEbklWZjJhNm1MOVYwendZMzc2bGUzYnFMUTRoZzIyNUNyRHU?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>PRAN initiates first commercial egg exports to Bhutan with 310,000 units.</h3>
+    <div class="plain"><b>In plain English</b>A major local company has started selling eggs to other countries, starting with a shipment to Bhutan.</div>
+    <p class="why prose">This represents export diversification—moving away from a reliance on garments to other products. While the dollar value is currently small, it establishes the quality standards needed for Bangladeshi agribusiness to compete in regional markets.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#475569">Corporate</span>
+      <span>hits Bangladesh directly</span>
+      <span>the daily star</span>
+      <a href="https://www.thedailystar.net/business/news/pran-begins-bangladeshs-first-commercial-egg-exports-4367781" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>Shrinkflation in snacks highlights hidden price pressures not captured in official data.</h3>
+    <div class="plain"><b>In plain English</b>Food companies are making snacks like shingaras smaller instead of raising prices, meaning you get less for your money.</div>
+    <p class="why prose">Shrinkflation—reducing a product&#x27;s size while keeping the price the same—is a form of hidden inflation. It suggests that real consumer purchasing power is declining faster than the official 7.97% inflation rate indicates.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>background context</span>
+      <span>the business standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbW9IanhWZVRXVVV3V1pKcG1ubUJFQ3VJRkJ4d1hpTGFpUWdza3h4dGg2UzhOY3ZBUFhwZVBhVnRfMGpkS1YxQ25raFBCNFBBMEVNeENseDFucjZvaGZhOU5iUVJVVVczWERvZFFnQ2FlakpwNEd3Tm16aWpJcWNCYk1xWEg0cFc1MWQyTnIwX1FDRXNjWnRGNG9sZDU1NC1rc2l3LUFaSHBndw?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>Digital Paralysis and Fiscal Risk</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#42</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Cyberattack server outages → Digital banking suspension → Disruption in electronic tax payments → Revenue collection shortfall.</div>
+  <div class="sowhat prose"><b>So what</b>The government&#x27;s ability to fund its budget is at risk if digital payment rails remain offline during peak collection periods.</div>
+</article>
+<article class="card">
+  <h3>Currency Curb Backfire</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#2</span><span class="chip" style="--chip:#475569">#4</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Mandatory customs declaration for RFCD → Cash dollar hoarding/avoidance → Kerb market supply squeeze → Tk 131 exchange rate.</div>
+  <div class="sowhat prose"><b>So what</b>Administrative attempts to control dollars are driving the rate higher in the street, widening the gap with the official rate.</div>
+</article>
+<article class="card">
+  <h3>Energy Cost Relief vs. Premium Deadlock</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#3</span><span class="chip" style="--chip:#475569">#4</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Brent crude falls 6% → Lower global benchmark price → Suppliers demand higher premiums to offset risk → Import deadlock persists.</div>
+  <div class="sowhat prose"><b>So what</b>Even as global prices fall, Bangladesh may not benefit if it cannot resolve credit and premium disputes with suppliers.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>NITA</h4>
+  <p>A special bank account that lets foreigners keep money in Taka specifically for buying and selling Bangladeshi stocks.</p>
+  <p>BB just allowed merchant banks to handle these, hoping to attract foreign investors back to the DSE.</p><span class="stick">Think of it as a &#x27;VIP pass&#x27; for foreign money to enter and exit our stock market.</span>
+</div>
+<div class="term">
+  <h4>Kerb Market</h4>
+  <p>The unofficial market where people buy and sell physical cash dollars outside of banks.</p>
+  <p>The rate here hit Tk 131 today, much higher than the bank rate of Tk 125.</p><span class="stick">When the kerb rate is much higher than the bank rate, it means people are desperate for cash and don&#x27;t trust the official system.</span>
+</div>
+<div class="term">
+  <h4>Shrinkflation</h4>
+  <p>When a company makes a product smaller but keeps the price the same.</p>
+  <p>Local snack makers are using this to hide how much their costs have actually gone up.</p><span class="stick">It is inflation you can&#x27;t see on the price tag, only in the weight of the package.</span>
+</div>
+<div class="term">
+  <h4>Premium</h4>
+  <p>An extra fee paid on top of the market price to cover things like shipping, insurance, and the risk of the buyer not paying.</p>
+  <p>Fuel suppliers are demanding higher premiums from Bangladesh, causing an import deadlock.</p><span class="stick">It&#x27;s the &#x27;service charge&#x27; for bringing goods to a risky or difficult destination.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 125.14</div>
+  <div style="margin-top:6px"><span class="up">+0.12%</span> <span class="muted">since 2026-12-22</span></div>
+  <p class="muted" style="margin-top:10px">verified across 5 sources · spread 0.40 taka<br>currency-api 125.14, er-api 125.14, floatrates 125.26, fxratesapi 125.03, yahoo-live 124.86</p>
+  
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">106.32</td>
+<td class="num up">+0.15%</td>
+<td class="num up">+0.57%</td>
+<td class="num up">+1.92%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.85</td>
+<td class="num up">+0.51%</td>
+<td class="num up">+0.91%</td>
+<td class="num up">+0.19%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0683</td>
+<td class="num down">-0.22%</td>
+<td class="num down">-0.72%</td>
+<td class="num down">-2.63%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">5.01</td>
+<td class="num up">+0.62%</td>
+<td class="num up">+3.11%</td>
+<td class="num up">+1.87%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">81.4</td>
+<td class="num down">-3.49%</td>
+<td class="num up">+3.91%</td>
+<td class="num up">+1.53%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">88.25</td>
+<td class="num down">-6.02%</td>
+<td class="num up">+2.40%</td>
+<td class="num down">-1.25%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.18</td>
+<td class="num down">-11.15%</td>
+<td class="num down">-18.40%</td>
+<td class="num down">-0.13%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">546.5</td>
+<td class="num down">-0.18%</td>
+<td class="num up">+0.05%</td>
+<td class="num down">-5.29%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,268.75</td>
+<td class="num up">+0.10%</td>
+<td class="num up">+2.15%</td>
+<td class="num up">+3.26%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,620.4</td>
+<td class="num up">+0.36%</td>
+<td class="num down">-0.51%</td>
+<td class="num down">-0.85%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,349.16</td>
+<td class="num up">+0.66%</td>
+<td class="num up">+5.22%</td>
+<td class="num up">+1.55%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">25,017.28</td>
+<td class="num up">+0.52%</td>
+<td class="num up">+7.33%</td>
+<td class="num up">+3.85%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">49,799.83</td>
+<td class="num up">+0.45%</td>
+<td class="num up">+2.68%</td>
+<td class="num up">+0.41%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,890.3</td>
+<td class="num up">+1.27%</td>
+<td class="num up">+2.69%</td>
+<td class="num up">+3.91%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">60,196.63</td>
+<td class="num down">-2.02%</td>
+<td class="num up">+3.43%</td>
+<td class="num up">+2.65%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,593.49</td>
+<td class="num up">+1.70%</td>
+<td class="num up">+2.11%</td>
+<td class="num up">+0.94%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">82,815.05</td>
+<td class="num down">-0.56%</td>
+<td class="num down">-1.95%</td>
+<td class="num up">+0.46%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">17.31</td>
+<td class="num up">+1.82%</td>
+<td class="num down">-31.85%</td>
+<td class="num down">-34.97%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The median USD/BDT rate was Tk 125.14 on 23 Dec, which is below the Tk 125.30 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The median USD/BDT rate was Tk 125.14 on 23 Dec, below the Tk 125.50 limit.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude closed at $88.25 on 23 Dec, below the $88.50 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude settled at $88.25 on 23 Dec, well below the $90.50 limit.
+
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">85%</div>
+  <div class="body">
+    <b>The kerb market spread (the gap between open market and interbank USD/BDT) will remain above Tk 5.00 for the next 7 days.</b>
+    <p>Central bank curbs on RFCD deposits have created a structural shortage of physical cash that cannot be resolved quickly.</p>
+    <div class="badge">judged in 7 days · FX</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>Brent crude futures will not close above $91.00 per barrel before December 30.</b>
+    <p>Today&#x27;s 6% drop signals strong downward momentum and weak global demand that outweighs short-term supply concerns.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>At least 5 of the 13 cyberattack-hit banks will still report digital service disruptions by December 26.</b>
+    <p>The report that servers were completely down suggests deep system damage that typically takes more than 72 hours to fully sanitize and restore.</p>
+    <div class="badge">judged in 3 days · Banking</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">69.8%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 150 correct, 65 wrong,
+    0 partial, 26 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">The &#x27;Street Dollar&#x27; just hit Tk 131.
+
+While banks say the dollar is Tk 125, the price in the street has jumped.
+New rules making it harder to deposit cash are scaring people away from banks.
+Meanwhile, 13 banks are still struggling to get their apps back online after cyberattacks.
+
+Dollar scarcity and tech failures are making it harder and more expensive to move money.
+
+#BangladeshEconomy #Banking #DollarRate #CyberSecurity</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 23 Dec 2026, 17:46 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "NITA", "plain": "A special bank account that lets foreigners keep money in Taka specifically for buying and selling Bangladeshi stocks."}, {"term": "Kerb Market", "plain": "The unofficial market where people buy and sell physical cash dollars outside of banks."}, {"term": "Shrinkflation", "plain": "When a company makes a product smaller but keeps the price the same."}, {"term": "Premium", "plain": "An extra fee paid on top of the market price to cover things like shipping, insurance, and the risk of the buyer not paying."}];
+window.__POST__ = "The 'Street Dollar' just hit Tk 131.\n\nWhile banks say the dollar is Tk 125, the price in the street has jumped.\nNew rules making it harder to deposit cash are scaring people away from banks.\nMeanwhile, 13 banks are still struggling to get their apps back online after cyberattacks.\n\nDollar scarcity and tech failures are making it harder and more expensive to move money.\n\n#BangladeshEconomy #Banking #DollarRate #CyberSecurity\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
