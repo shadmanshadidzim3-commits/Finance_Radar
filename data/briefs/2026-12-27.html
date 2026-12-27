@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-27</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Sunday, 27 December 2026</h1>
+  <div class="meta">174 stories from 24 sources ·
+    111 Bangladesh · 63 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Port gridlock and border closures hit Bangladesh trade at the worst possible time.</p>
+  <ol class="flash"><li>The central bank released almost $100 million of its own savings to help local banks pay for critical foreign goods.</li><li>The country&#x27;s main seaport is overflowing with cargo containers, which threatens to make imports and exports far more expensive.</li><li>Trade across Bangladesh&#x27;s largest land border with India has paused for 48 hours, blocking trucks carrying raw materials and food.</li><li>Stock market regulators made it easier and faster for mid-sized private companies to list and sell shares to the public.</li><li>Hackers stole roughly $4.5 million from several financial institutions, routing the stolen money through thousands of digital wallets.</li></ol>
+  <div class="stats"><div class="stat"><b>Natural Gas</b><span class="down">-11.77%</span></div><div class="stat"><b>VIX (volatility)</b><span class="down">-5.48%</span></div><div class="stat"><b>Brent Crude</b><span class="down">-2.99%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a day of defensive operational management across Bangladesh&#x27;s financial and trade infrastructure. Bangladesh Bank actively defended foreign exchange liquidity by auctioning $98.5 million to commercial banks, holding the interbank USD/BDT median steady at Tk 124.93. At the same time, authorities fought operational fires on two fronts: freezing unverified accounts to trace Tk 54 crore stolen in digital bank cyberattacks, and managing severe trade frictions caused by 80% yard congestion at Chattogram Port alongside a two-day closure at Benapole.</p><p>What changed versus recent sessions is the visible escalation from digital vulnerabilities into concrete administrative restrictions. While previous notes highlighted server blackouts and central bank policy rate easing, today regulators took direct enforcement actions by ordering transactional suspensions on unverified KYC accounts and approving sponsor share seizures at the DSE. Furthermore, the first unit of Rooppur Nuclear Power Plant securing a trial operation licence signals an impending structural shift toward domestic baseload electricity, reducing Petrobangla&#x27;s spot energy import liability.</p><p>Watch whether commercial banks can quickly clear their compliance backlogs to restore unrestricted digital payment settlement. The critical indicator to monitor over the next 48 hours will be the interbank USD/BDT median quote: if Bangladesh Bank&#x27;s $98.5 million auction fails to keep the median rate below Tk 125.30, domestic dollar rationing will continue to squeeze import financing.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Foreign exchange intervention mechanics</h3>
+    <div class="prose"><p>When an economy imports more goods than it exports and receives in remittances, commercial banks face a deficit of foreign currency. Without central bank action, market forces cause the local currency to depreciate rapidly as importers bid up the price of scarce dollars. To prevent sharp currency drops, the central bank conducts a foreign exchange intervention by selling its own US dollar reserves to commercial banks in exchange for local currency.</p><p>This injects foreign liquidity and stabilises the exchange rate. However, there is an unavoidable accounting cost: the central bank&#x27;s foreign currency reserves decline, and domestic currency is pulled out of the commercial banking system, which can tighten local money market liquidity.</p></div>
+    <div class="quiz"><b>Test yourself</b>If a central bank sells $100 million of reserves to commercial banks to support the local exchange rate, what happens to gross foreign exchange reserves and local currency liquidity in the banking system?</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Bangladesh Bank sold $98.5 million to commercial banks through auction to ease foreign exchange liquidity shortages.</h3>
+    <div class="plain"><b>In plain English</b>The central bank released almost $100 million of its own savings to help local banks pay for critical foreign goods.</div>
+    <p class="why prose">According to The Business Standard, the central bank conducted this dollar auction to supply foreign exchange liquidity — the readily available pool of foreign currency needed to settle import letters of credit. When Bangladesh Bank sells foreign reserves directly to commercial lenders, it stabilises the interbank currency market but reduces gross foreign exchange reserves. This defence keeps the formal USD/BDT rate anchored at Tk 124.93 while absorbing local currency from the banking system.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxPckl6N2RtRWNQbk9VWTB2ZWNTY1BYeGVHeVc1MEtxZEpSTm9JSjJmWDgwelpvRlBwdlRuNXVlQlMtNlZyVzlfLXRvZUNNdnhITWxfdk90cVpDZms1Rm8yU3lLT3hnXzFOOGhidXhxTllmdkZVdFNmbFRGbnNMbkZ4ejZRT2IzY0ptOUNZ?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Chattogram Port yard occupancy hit 80%, triggering warnings of penal space rent and international shipping surcharges.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s main seaport is overflowing with cargo containers, which threatens to make imports and exports far more expensive.</div>
+    <p class="why prose">Port congestion increases turnaround time for cargo vessels, prompting international shipping lines to impose demurrage charges — penalty fees levied when chartered cargo containers are detained past their allotted free time. If 10,000 uncleared containers are not auctioned rapidly, shipping lines will pass these surcharges onto apparel exporters and industrial importers. That raises raw material freight costs and erodes operating margins across export sectors.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/bangladesh/ctg-port-congestion-threatens-vessel-surcharges-yard-occupancy-reaches-80-1644431" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Bilateral trade through Benapole land port was halted for two days as clearing agents suspended cross-border transport.</h3>
+    <div class="plain"><b>In plain English</b>Trade across Bangladesh&#x27;s largest land border with India has paused for 48 hours, blocking trucks carrying raw materials and food.</div>
+    <p class="why prose">Benapole handles the vast majority of overland commercial shipments between Bangladesh and India, particularly raw cotton, industrial yarn, and perishable food supplies. A two-day stoppage disrupts working capital cycles — the operational time required to turn inventory into completed goods and cash — for domestic textile mills. Any prolonged land border halt forces importers to hold costlier buffer inventories or seek expensive air cargo alternatives.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/economy/import-export-benapole-remain-suspended-two-days-1643526" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>The Bangladesh Securities and Exchange Commission halved the minimum capital requirement for initial public offerings and trimmed approval timelines by 20 days.</h3>
+    <div class="plain"><b>In plain English</b>Stock market regulators made it easier and faster for mid-sized private companies to list and sell shares to the public.</div>
+    <p class="why prose">According to The Business Standard, the regulator lowered listing hurdles to revive primary equity issuances after a prolonged market drought. Lowering capital barriers allows smaller corporations to tap public equity capital — long-term funding provided by shareholders rather than debt — reducing dependence on expensive commercial bank credit. Faster approval timelines also lower market underwriting risk by narrowing the regulatory window during which macro conditions might sour.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRlNiZEU5Z05FdUg5RUJVUGZlQklTRk1XT2pQQlhyWUI2UFRlX1oxa3NoWjgwS19xQ3BKSWRHVWdJYTA2NVJUZmI2U2hRR0wtTE4zTUFVOWZiTERJclh4T1ZzWmFjOTl3TmtBcm1xalhXTDM5SUNhejAtdXVhbTBRWS1YbDlyZ1U2Yl80ZHVqWGhuTEFTRFJ3YzllT3NwZEhFTXV4NXVXOFFBLUpHQmxkVEZWdGhrU29l?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Cyberattacks siphoned Tk 54 crore from four commercial banks and Nagad, with central bank investigators tracing stolen balances to 4,000 mobile financial accounts.</h3>
+    <div class="plain"><b>In plain English</b>Hackers stole roughly $4.5 million from several financial institutions, routing the stolen money through thousands of digital wallets.</div>
+    <p class="why prose">Systemic breaches expose operational risk — the danger of financial loss resulting from inadequate or failed internal security procedures, people, and software systems. While Tk 20 crore has been recovered, the illicit distribution into 4,000 mobile accounts threatens confidence in retail payment systems. Commercial lenders will face mandated balance sheet audits and elevated operational expenditure to meet stringent new central bank security clearances.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard, The Daily Star</span>
+      <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMEU0OV93Z2VzaE9PdUlIMk9MRlYxMG5kV3I4NTlLUjFCZzFwUXJ4NENxRk14cm4ySFJsUzZkNjBQa3JrRGNMWFdoVER0UjBPWlpJMjRLM1JIcXppM3hxTVZNRFdWYmU4amNtRHdEM0dSd2NNY2l4UmM4Q015VHJtZEYxUFplTGpMa1NIaFdhTGhWdWlFNmk3TVBhdlBrdEZiUmtDM1dMVnl3NFk?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Rooppur Nuclear Power Plant&#x27;s first unit secured a trial operation licence after supplying 350 megawatts of test electricity to the national grid.</h3>
+    <div class="plain"><b>In plain English</b>Bangladesh&#x27;s first nuclear power station received formal regulatory approval to begin running commercial trial generation.</div>
+    <p class="why prose">Baseload power — the minimum amount of continuous electrical power that must be supplied to the transmission grid — has historically relied on costly imported LNG and heavy fuel oil. Bringing 1,200 megawatts of nuclear base capacity online permanently reduces Petrobangla&#x27;s spot fuel import bill over time. That eases fiscal subsidy burdens on the state budget and lowers foreign currency outflows for energy procurement.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/economy/energy/rooppur-nuclear-power-plants-first-unit-pabna-receives-licence-trial-operation" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>The government deregulated marine fuel imports, permitting private corporations to import, store, and bunker ship fuel.</h3>
+    <div class="plain"><b>In plain English</b>Private companies can now directly import and sell marine vessel fuel, breaking the state petroleum corporation&#x27;s monopoly.</div>
+    <p class="why prose">According to The Business Standard, ending the Bangladesh Petroleum Corporation&#x27;s import monopoly shifts the immediate financing burden of vessel bunkering onto the private sector. This reform removes a structural drain on state trade financing while fostering competitive bunkering prices at Chattogram and Mongla ports. For private logistics firms, it introduces direct commercial exposure to international refined oil price fluctuations.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxNaFZONERfTWpxRkQydXNtZklmY2VtRmlMOU5FempweWY4RWI3UzExVmw1WWtncU5tZTdsMXRQS2JNYmdKOVc3SlpGa2NHNzktcVRxQXVaMEl4N21aUXhtN1hPeXN0bDJfVklFaEpSS0hsVHVYX2g0Q3N1N3J5cGdNVGtLMGNSLTZITjktUGVWYjFyTHMtUHVMTkZ3?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Sharif Zahir was elected Chairman of the Bangladesh Association of Banks for the 2027–28 term.</h3>
+    <div class="plain"><b>In plain English</b>Commercial bank owners elected a new trade association leader as the banking sector battles historic levels of bad loans.</div>
+    <p class="why prose">The Bangladesh Association of Banks lobbies directly on statutory reserve requirements, corporate governance mandates, and default loan classification policies. Leadership transitions determine how aggressively private commercial banks negotiate regulatory forbearance — government or central bank leniency that allows distressed borrowers extra time before being marked as defaulters. This consensus shapes whether banks continue provisioning heavily against non-performing loans or seek relaxed accounting standards.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>Textile Today, Dhaka Tribune, thedailystar.net</span>
+      <a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNRDdCMTc2ZmFKdF9BQ05oX2RXNWptS1dyQTlXWS1kbS1CUzU0clhqSHZtczBELXF4VXZZWGxqYlZDc0p4dTd1TndpOGtQdlZNcWVKbkpQQUZqZTBQc0VaQ3hZckNjNmQ1S0NPNkZBRzZhcWhIb0FoMXlLcjNDTGVmdWtta1hiOGIwb3hpejVkbWtqVmZVajY0MS0xZE4zM19NQXM1WUdJaHNjVGg3?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>Bangladesh Bank ordered the immediate suspension of transactions across all bank and payment accounts lacking verified customer identification.</h3>
+    <div class="plain"><b>In plain English</b>The central bank froze all bank and mobile accounts that failed to verify the account holder&#x27;s identity.</div>
+    <p class="why prose">According to The Business Standard, the central bank enacted strict Know Your Customer (KYC) enforcement — mandatory verification procedures lenders must follow to confirm customer identity — to counter cybercrime funnels. Freezing unverified accounts reduces electronic money velocity in the grey market and curtails illicit capital leakage. However, it temporarily restricts liquidity for informal micro-enterprises reliant on semi-formal payment rails.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOckJzNEZxcDZJVG90YThmRGNPTkpCZTNzTXBNQ1M5T3RJVW5lVXNOU1FMZmotelppdDBGT0RaNHZxU1Y5WHJ0RXc1VDFRSHkwMjctVWdqMFpjZTNXRDRra3hWUUxvc3NxeFFEcFRBdTlCY21ZZjVKYnY0QV83eHRFSk5mX0FacVdBMXJfNWl2X1JCenBoUHVFc2E1NXdxN2owOU5oU0ZvWGRheXpGUkVJ?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>The Dhaka Stock Exchange approved the transfer of 8.2 lakh pledged shares of Navana CNG and Aftab Automobiles to City Bank to satisfy defaulted debts.</h3>
+    <div class="plain"><b>In plain English</b>A commercial bank took control of company founder shares after a major corporate borrower failed to repay loans.</div>
+    <p class="why prose">According to The Business Standard, lenders are actively executing share foreclosures against corporate sponsors who pledged equity as loan collateral — assets pledged by a borrower to protect a lender against default. This marks a shift from passive loan rescheduling toward direct recovery through capital market share liquidation. For the DSE, large overhangs of confiscated sponsor equity threaten downward price pressure when financial institutions eventually liquidate the seized shares.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#b45309">DSE</span><span class="tick">NAVANACNG AFTABAUTO CITYBANK</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxQaUE2VzBBR2diUklzTXMxb2xVdGpRWnBGUDFPWFpYZHhwbDdzR0hjSmJKeERuZDcyVEtVVUhvcEFxLTRBOVJFZkt2QmV0c204NUhEaGxHRmtqUzJQd1dxcGdxSFdUay1BUXpSTGZoX3I3dXpiem9wUEtGMkcyYkZlMGdici1uS2dEVEloQlRnWWpkbWhuTmVUZ0lHbU93NFRYUjg4MlFSYlBjci1yLU55T3JQb25qbmtpQllwd3JKaw?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>Digital Banking Infiltration and Regulatory Asset Freezes</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#5</span><span class="chip" style="--chip:#475569">#9</span><span>strong link</span>
+  </div>
+  <div class="chain prose">AI-driven cyberattacks breach banking ledgers → Tk 54 crore routed into 4,000 MFS accounts → Bangladesh Bank orders full suspension of unverified KYC accounts → MFS velocity drops while compliance costs surge.</div>
+  <div class="sowhat prose"><b>So what</b>Fintech payment processors face higher compliance costs and lower transaction fee revenues as identity auditing suppresses account volumes.</div>
+</article>
+<article class="card">
+  <h3>Port Congestion and Cross-Border Transit Deadlocks</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#2</span><span class="chip" style="--chip:#475569">#3</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Benapole overland trade halts for two days + Chattogram yard occupancy hits 80% → container dwell times increase → demurrage and detention surcharges applied → factory working capital tied up in delayed inputs.</div>
+  <div class="sowhat prose"><b>So what</b>Garment manufacturers face rising input logistics costs and order delivery penalty risks, compressing textile export margins.</div>
+</article>
+<article class="card">
+  <h3>Collateral Enforcement and Corporate Solvency</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#8</span><span class="chip" style="--chip:#475569">#10</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Record banking sector bad loan rates → central bank restricts unsecured debt forbearance → City Bank seizes Navana Group pledged shares → equity overhang created on the secondary exchange.</div>
+  <div class="sowhat prose"><b>So what</b>Sponsor share confiscations indicate that banks are running out of patience, creating liquidation overhangs in DSE-listed equities.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Foreign exchange liquidity</h4>
+  <p>The readily accessible pool of foreign currency, like US dollars, available to pay foreign debts and buy imports.</p>
+  <p>Bangladesh Bank auctioned $98.5 million directly to lenders to replenish their drained dollar pools for import payments.</p><span class="stick">Cash in your pocket versus money locked in fixed deposits; you need actual cash to settle today&#x27;s bills.</span>
+</div>
+<div class="term">
+  <h4>Demurrage charges</h4>
+  <p>Financial penalties that ship operators charge cargo owners for keeping containers inside the port beyond agreed free days.</p>
+  <p>With Chattogram Port container yards at 80% capacity, importers face steep daily penalty fees.</p><span class="stick">The overdue library fee of international shipping.</span>
+</div>
+<div class="term">
+  <h4>Know Your Customer (KYC)</h4>
+  <p>The identity checks banks must perform to verify who owns and controls an account.</p>
+  <p>The central bank suspended all accounts lacking proper identity verification to stop stolen cyber funds from moving.</p><span class="stick">Showing your national ID at the gate so thieves cannot use an alias.</span>
+</div>
+<div class="term">
+  <h4>Loan collateral</h4>
+  <p>Assets pledged by a borrower that the bank can seize and sell if the loan is not paid back.</p>
+  <p>City Bank seized 8.2 lakh pledged shares of Navana CNG and Aftab Automobiles after sponsors defaulted.</p><span class="stick">The pawn ticket of corporate finance.</span>
+</div>
+<div class="term">
+  <h4>Baseload power</h4>
+  <p>The reliable, non-stop minimum electricity supply required to keep the power grid running day and night.</p>
+  <p>Rooppur&#x27;s first unit secured a trial licence to deliver 1,200 megawatts of constant nuclear power.</p><span class="stick">The steady heartbeat of an electrical system that cannot afford to blink.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 124.93</div>
+  <div style="margin-top:6px"><span class="down">-0.00%</span> <span class="muted">since 2026-12-26</span></div>
+  <p class="muted" style="margin-top:10px">verified across 5 sources · spread 0.45 taka<br>currency-api 125.20, er-api 124.93, floatrates 124.91, fxratesapi 124.99, yahoo-live 124.75</p>
+  
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">106.06</td>
+<td class="num down">-0.29%</td>
+<td class="num up">+0.01%</td>
+<td class="num up">+1.97%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">92.93</td>
+<td class="num up">+0.09%</td>
+<td class="num up">+0.69%</td>
+<td class="num up">+0.13%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0675</td>
+<td class="num down">-0.26%</td>
+<td class="num up">+0.03%</td>
+<td class="num down">-2.62%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">5.028</td>
+<td class="num flat">+0.00%</td>
+<td class="num up">+1.15%</td>
+<td class="num up">+2.53%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">88.19</td>
+<td class="num down">-1.41%</td>
+<td class="num down">-1.63%</td>
+<td class="num up">+8.78%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">80.63</td>
+<td class="num down">-0.81%</td>
+<td class="num down">-1.08%</td>
+<td class="num down">-2.95%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">87.94</td>
+<td class="num down">-2.99%</td>
+<td class="num down">-1.92%</td>
+<td class="num down">-7.86%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">3.126</td>
+<td class="num down">-11.77%</td>
+<td class="num down">-13.34%</td>
+<td class="num down">-10.46%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">549.75</td>
+<td class="num down">-0.63%</td>
+<td class="num down">-0.50%</td>
+<td class="num down">-2.96%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,276.0</td>
+<td class="num down">-0.68%</td>
+<td class="num up">+1.31%</td>
+<td class="num up">+0.77%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,651.5</td>
+<td class="num up">+0.91%</td>
+<td class="num down">-2.23%</td>
+<td class="num up">+0.33%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,430.93</td>
+<td class="num up">+0.71%</td>
+<td class="num up">+3.26%</td>
+<td class="num up">+3.45%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">25,187.15</td>
+<td class="num up">+0.63%</td>
+<td class="num up">+3.14%</td>
+<td class="num up">+6.79%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">50,539.15</td>
+<td class="num up">+0.86%</td>
+<td class="num up">+3.20%</td>
+<td class="num up">+0.71%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,938.0</td>
+<td class="num up">+0.28%</td>
+<td class="num up">+3.22%</td>
+<td class="num up">+4.50%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">60,245.04</td>
+<td class="num down">-0.61%</td>
+<td class="num down">-0.39%</td>
+<td class="num up">+5.67%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,697.41</td>
+<td class="num up">+0.46%</td>
+<td class="num up">+3.77%</td>
+<td class="num up">+2.15%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">82,179.2</td>
+<td class="num down">-0.95%</td>
+<td class="num down">-1.68%</td>
+<td class="num down">-2.10%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">14.82</td>
+<td class="num down">-5.48%</td>
+<td class="num down">-27.28%</td>
+<td class="num down">-47.61%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Corroborated median USD/BDT remained strictly below Tk 125.20 across the 7-day period, recording Tk 124.93 on 27 December 2026 with a peak reading of Tk 125.14 on 23 December.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: None required; prediction resolved correctly.</p>
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — Brent crude breached the $90.50 threshold, settling at $90.80 per barrel on 25 December 2026 before dropping to $87.94 on 27 December.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Underestimated short-term headline volatility in crude markets, setting a threshold too tight relative to normal commodity price variance.</p>
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — International cotton futures dropped below 89.00 cents per pound, closing at 88.99 cents on 24 December and falling to 88.19 cents on 27 December.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Assumed momentum from earlier price spikes would hold without factoring in demand destruction from reduced capacity utilisation at South Asian textile mills.</p>
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — Cotton settled at 88.19 cents per pound on 25 and 27 December 2026, dropping below the 88.50 cents threshold within the 5-session window.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: Repeated a bullish commodity call without properly adjusting for weak global apparel inventory restocking.</p>
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>The corroborated median USD/BDT exchange rate will remain below Tk 125.30 across the next 7 calendar days.</b>
+    <p>Bangladesh Bank&#x27;s $98.5 million auction injection and continued administrative clearing caps anchor interbank quotes near Tk 124.93.</p>
+    <div class="badge">judged in 7 days · FX</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>Brent crude futures will not close above $91.50 per barrel over the next 5 trading sessions.</b>
+    <p>Today&#x27;s 2.99% plunge to $87.94 reflects softening European consumption and ample supply overhangs that restrict upward price breakouts.</p>
+    <div class="badge">judged in 5 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>International cotton futures will remain below 90.00 cents per pound over the next 5 trading sessions.</b>
+    <p>Weak physical buying appetite from South Asian spinning mills and a 1.41% daily decline to 88.19 cents cap near-term speculative upside.</p>
+    <div class="badge">judged in 5 days · Commodities</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">68.3%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 155 correct, 72 wrong,
+    0 partial, 25 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Port gridlock and border closures hit Bangladesh trade at the worst possible time.
+
+Chattogram Port container yards are 80% full, risking heavy penalty surcharges for businesses.
+At the same time, the main overland trade route with India at Benapole is shut for 48 hours.
+To prevent a dollar crunch, the central bank had to inject nearly $100 million into banks.
+
+When trade bottlenecks pile up, import costs rise and the central bank must spend precious reserves to keep goods moving.
+
+#BangladeshEconomy #ChattogramPort #TradeNews #BangladeshBank</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 27 Dec 2026, 17:25 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Foreign exchange liquidity", "plain": "The readily accessible pool of foreign currency, like US dollars, available to pay foreign debts and buy imports."}, {"term": "Demurrage charges", "plain": "Financial penalties that ship operators charge cargo owners for keeping containers inside the port beyond agreed free days."}, {"term": "Know Your Customer (KYC)", "plain": "The identity checks banks must perform to verify who owns and controls an account."}, {"term": "Loan collateral", "plain": "Assets pledged by a borrower that the bank can seize and sell if the loan is not paid back."}, {"term": "Baseload power", "plain": "The reliable, non-stop minimum electricity supply required to keep the power grid running day and night."}];
+window.__POST__ = "Port gridlock and border closures hit Bangladesh trade at the worst possible time.\n\nChattogram Port container yards are 80% full, risking heavy penalty surcharges for businesses.\nAt the same time, the main overland trade route with India at Benapole is shut for 48 hours.\nTo prevent a dollar crunch, the central bank had to inject nearly $100 million into banks.\n\nWhen trade bottlenecks pile up, import costs rise and the central bank must spend precious reserves to keep goods moving.\n\n#BangladeshEconomy #ChattogramPort #TradeNews #BangladeshBank\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
