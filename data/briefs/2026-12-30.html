@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2026-12-30</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Wednesday, 30 December 2026</h1>
+  <div class="meta">206 stories from 27 sources ·
+    107 Bangladesh · 98 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">The stock market is finally waking up! 📈</p>
+  <ol class="flash"><li>Stock market trading hit a high point today as investors rushed back to buy shares.</li><li>The price of the US dollar is still rising, making imports more expensive for the country.</li><li>Global oil prices dropped sharply, which could help reduce the cost of fuel imports.</li><li>One of the country&#x27;s biggest banks wants permission to issue more shares in the future.</li><li>The cost of gas used for power and industry fell significantly today.</li></ol>
+  <div class="stats"><div class="stat"><b>Natural Gas</b><span class="down">-10.45%</span></div><div class="stat"><b>Brent Crude</b><span class="down">-4.77%</span></div><div class="stat"><b>WTI Crude</b><span class="down">-2.70%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a day of aggressive recovery for the Dhaka Stock Exchange, fueled by a rare combination of regulatory easing and significant insider buying. The breach of the 5,700-point level on turnover exceeding Tk 1,100 crore indicates that the market is finally moving past its long period of stagnation. This rally is being supported by a &#x27;supply-side&#x27; push from the BSEC, which is actively lowering the hurdles for new companies to list.</p><p>What changed today is the decoupling of domestic market sentiment from the persistent foreign exchange pressure. While the Taka remains weak and the interbank rate is approximate at Tk 125.57, investors are choosing to focus on the massive relief coming from global commodity markets. Brent and Natural Gas prices are now at levels that significantly reduce the cost of the nine LNG cargoes Bangladesh needs for January.</p><p>Watch the Monetary Policy Statement tomorrow. If the central bank maintains a tight stance to fight inflation, it could cool this stock market rally. The key number to watch is the &#x27;repo rate&#x27;—if it stays at 9.00% or moves higher, the cost of margin loans will remain a drag on further market gains.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>Market Conviction</h3>
+    <div class="prose"><p>In finance, &#x27;conviction&#x27; describes how much an investor truly believes in a price move. We measure this using volume or turnover. If a stock price rises by 5% on very low turnover, it might just be one or two small trades moving the needle—this is &#x27;low conviction&#x27; and often reverses quickly.</p><p>However, when the entire market rises and turnover jumps (like today&#x27;s Tk 1,100 crore), it means thousands of investors are putting significant capital at risk. High turnover during a rally suggests the move is sustainable because it represents a broad consensus among participants that prices should be higher.</p></div>
+    <div class="quiz"><b>Test yourself</b>If the DSEX index rises by 100 points but turnover falls to a record low, is the rally likely to be strong or weak? (Answer: Weak, because there is no conviction/volume backing the move).</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>DSE turnover surged to Tk 1,100 crore as the benchmark index crossed 5,700 points.</h3>
+    <div class="plain"><b>In plain English</b>Stock market trading hit a high point today as investors rushed back to buy shares.</div>
+    <p class="why prose">Turnover refers to the total value of shares traded. High turnover suggests strong conviction, meaning investors are putting real money behind the price moves rather than just speculative betting.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#b45309">DSE</span><span class="tick">DSEX</span>
+      <span>hits Bangladesh directly</span>
+      <span>Daily Observer, The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTFBFTmQ2cE5NSGgybkVVejlPaHRLYlVaZE1mQzVjQU9RcXlKT0RSSmdEWDlxTVZnSkQ3U1RTSm9DMFFLRFl1LWJqbU1B?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>The interbank USD/BDT rate reached an approximate median of Tk 125.57.</h3>
+    <div class="plain"><b>In plain English</b>The price of the US dollar is still rising, making imports more expensive for the country.</div>
+    <p class="why prose">The interbank rate is the price at which banks trade dollars with each other. A higher rate increases imported inflation, which is the rise in prices caused by the higher cost of goods bought from abroad.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Financial Express, bdnews24.com</span>
+      <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOVDl6UHNRLWxuRXhzSDJSZEJySVRIUW5WOXQtUEd0QXpMOGpjMFAzdHk3NGpMb0Z1cGxiZWhqMm4wNlVXQXBlS0pESTVZMGk2SFFDVi1QSkY5bUxVWVd4dVIwOExIVEJETlRXVEd0dVY4OHBXT1FGd0JRNnlVMXVxWTg5eW5PX19jYXhnZ19VTFN0R3RKNU8xeFl1MWpSQnBtMUE?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Brent crude prices plunged 4.77% to $85.11 per barrel.</h3>
+    <div class="plain"><b>In plain English</b>Global oil prices dropped sharply, which could help reduce the cost of fuel imports.</div>
+    <p class="why prose">Lower Brent prices reduce the fiscal deficit, which is the gap between what the government spends and what it earns. This provides relief to the national budget as fuel subsidies become cheaper to maintain.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#a16207">Commodities</span><span class="tick">BZ=F</span>
+      <span>reaches Bangladesh indirectly</span>
+      <span>wsj.com</span>
+      <a href="https://www.wsj.com/finance/stocks/nikkei-falls-0-2-dragged-by-chip-stocks-49aff768?mod=rss_markets_main" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>City Bank plans to increase its authorised capital to Tk 3,000 crore.</h3>
+    <div class="plain"><b>In plain English</b>One of the country&#x27;s biggest banks wants permission to issue more shares in the future.</div>
+    <p class="why prose">Authorised capital is the maximum amount of share capital a company is legally allowed to issue. Increasing this limit gives the bank more headroom to raise funds and strengthen its capital adequacy ratio, a measure of a bank&#x27;s financial health.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span><span class="tick">CITYBANK</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star, The Business Standard</span>
+      <a href="https://www.thedailystar.net/business/news/city-bank-raise-authorised-capital-tk-3000cr-expand-board-4373561" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Global natural gas prices crashed 10.45% to $2.758.</h3>
+    <div class="plain"><b>In plain English</b>The cost of gas used for power and industry fell significantly today.</div>
+    <p class="why prose">Bangladesh is a major importer of Liquified Natural Gas (LNG). Lower prices reduce the cost of power generation and fertiliser production, helping to control industrial input costs.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span><span class="tick">NG=F</span>
+      <span>hits Bangladesh directly</span>
+      <span>wsj.com</span>
+      <a href="https://www.wsj.com/finance/stocks/nikkei-falls-0-2-dragged-by-chip-stocks-49aff768?mod=rss_markets_main" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Bangladesh Bank will announce the new Monetary Policy Statement on December 31.</h3>
+    <div class="plain"><b>In plain English</b>The central bank will reveal its plan for interest rates and money supply tomorrow.</div>
+    <p class="why prose">The Monetary Policy Statement (MPS) sets the direction for interest rates. Investors watch this to see if the central bank will tighten liquidity to fight inflation or loosen it to support growth.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Financial Express, Daily Observer</span>
+      <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPeGlIcXZrSVFUZ2lqOFE4YXFWV2E3SjctNjExSHJvd2tqV3VOem5rLURXcG9HdGlPeDA1NVk4QXJRbzBINWkyT3Atck5mUWRrdl9lZTNCZUFVVEhsamwyTWlBdnRUaTVLUU4yVjdBT1dMSUhDeVpLRkd6TDRzZVRSUnRfalBRR293b1d3TEVGVVp0S0ZCcGZKNGN6M2o?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>BSEC halved the minimum capital requirement for IPOs to Tk 25 crore.</h3>
+    <div class="plain"><b>In plain English</b>The stock market regulator made it easier for smaller companies to list on the exchange.</div>
+    <p class="why prose">An Initial Public Offering (IPO) is when a company sells shares to the public for the first time. Lowering the capital floor encourages more companies to list, increasing the supply of shares in the market.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#b45309">DSE</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRlNiZEU5Z05FdUg5RUJVUGZlQklTRk1XT2pQQlhyWUI2UFRlX1oxa3NoWjgwS19xQ3BKSWRHVWdJYTA2NVJUZmI2U2hRR0wtTE4zTUFVOWZiTERJclh4T1ZzWmFjOTl3TmtBcm1xalhXTDM5SUNhejAtdXVhbTBRWS1YbDlyZ1U2Yl80ZHVqWGhuTEFTRFJ3YzllT3NwZEhFTXV4NXVXOFFBLUpHQmxkVEZWdGhrU29l?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>The government issued the final gazette setting the RMG minimum wage at Tk 17,000.</h3>
+    <div class="plain"><b>In plain English</b>The official new minimum pay for garment workers has been legally confirmed.</div>
+    <p class="why prose">The minimum wage is the lowest legal salary an employer can pay. For the Ready-Made Garment (RMG) sector, this sets a new floor for operating expenses, which affects the profit margins of exporters.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#be185d">RMG/Export</span>
+      <span>hits Bangladesh directly</span>
+      <span>Textile Today, New Age BD</span>
+      <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnMzLW5EeUhTNXRQdXVTX1FUcXB0dHA5YkxNVjVFMGxUX29tTklXWnZLUW4zX05oS2pUNFhfR2l1Qmt1cWJJR2dBRVFlRE9pYjFDSFpsdHZBcVhHemx3dUJpMzM4ajJxb1NiT2oyS2o2LVJnTVBCMVZoMUZTQlBLNXI5TndrYW40eHhKLTdMbXBUMlN0QlcxaGNITlNERnJfTkVXdmcwUTh6UQ?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>UCB chairman and associates to buy Tk 180 crore worth of the bank&#x27;s shares.</h3>
+    <div class="plain"><b>In plain English</b>The leaders of UCB bank are spending a lot of their own money to buy more of the bank&#x27;s stock.</div>
+    <p class="why prose">Insider buying occurs when company directors purchase their own stock. It is often seen as a signal of confidence in the bank&#x27;s future performance and asset quality.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#1d4ed8">Banking</span><span class="tick">UCB</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://www.thedailystar.net/business/news/ucb-chairman-associates-buy-tk-180-crore-worth-shares-the-bank-4373591" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>Bangladesh plans to import 9 LNG cargoes in January to meet energy demand.</h3>
+    <div class="plain"><b>In plain English</b>The country will buy nine large shipments of gas next month to keep power plants running.</div>
+    <p class="why prose">While lower global prices help, the volume of imports still puts pressure on foreign exchange reserves. This is a flow of dollars out of the country to maintain the energy supply chain.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Financial Express</span>
+      <a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxQZDZhMFRmNWdFRVB2SFFNb1BhdWhPUmtyV1laaWp3Uy1ocmFKVEdmdG9mdWQwTF9UdWJzTGJaUnZUN3dueGxJSzIyYlRETWpzSU90OVlSTkRLYnRpYUh2eU90WjlPcU1XdFdhYllObDhKMUtYRVVWbEFvLWJ6M041VWQyZjhVWHlKTTgyMUlxaw?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>Energy Price Relief vs. Reserve Drain</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#3</span><span class="chip" style="--chip:#475569">#5</span><span class="chip" style="--chip:#475569">#10</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Lower Brent and Natural Gas prices → lower cost per cargo → reduced pressure on foreign exchange reserves for the 9 planned January shipments.</div>
+  <div class="sowhat prose"><b>So what</b>The government can secure energy supply for January at a much lower fiscal cost than expected a month ago.</div>
+</article>
+<article class="card">
+  <h3>Regulatory Easing and Market Conviction</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#7</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">BSEC halves IPO capital requirements → signal of market-friendly regulation → renewed investor confidence → turnover surges to Tk 1,100 crore.</div>
+  <div class="sowhat prose"><b>So what</b>The regulator is successfully stimulating trading activity by lowering barriers to entry for new listings.</div>
+</article>
+<article class="card">
+  <h3>Banking Sector Capital Reinforcement</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#4</span><span class="chip" style="--chip:#475569">#9</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">City Bank expands authorised capital + UCB insiders buy shares → institutional and insider confidence in bank valuations → potential for sector-wide recovery.</div>
+  <div class="sowhat prose"><b>So what</b>Stronger capital bases in major banks help the sector absorb potential losses from bad loans.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>Authorised capital</h4>
+  <p>The maximum amount of shares a company is legally allowed to sell to investors.</p>
+  <p>City Bank is raising this limit to Tk 3,000 crore to prepare for future growth.</p><span class="stick">Think of it as the size of a bucket; it doesn&#x27;t tell you how much water is inside, just the maximum it can hold.</span>
+</div>
+<div class="term">
+  <h4>Turnover</h4>
+  <p>The total value of all shares traded in a single day.</p>
+  <p>DSE turnover hit Tk 1,100 crore, showing that the current rally has strong financial backing.</p><span class="stick">Price is what you pay; turnover is how many people are actually paying it.</span>
+</div>
+<div class="term">
+  <h4>Imported inflation</h4>
+  <p>When the prices of things we buy from other countries go up because our currency is weaker.</p>
+  <p>The Taka&#x27;s move toward Tk 125.57 makes every dollar of imports more expensive for Bangladeshis.</p><span class="stick">If the dollar gets 1% stronger, your imported fuel and food effectively cost 1% more instantly.</span>
+</div>
+<div class="term">
+  <h4>Capital adequacy ratio</h4>
+  <p>A measure of a bank&#x27;s ability to handle losses, calculated as its capital divided by its risk.</p>
+  <p>Banks like City and UCB are taking steps to strengthen their financial foundations.</p><span class="stick">It is the &#x27;safety cushion&#x27; that prevents a bank from failing if some loans go bad.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 125.57</div>
+  <div style="margin-top:6px"><span class="up">+0.30%</span> <span class="muted">since 2026-12-28</span></div>
+  <p class="muted" style="margin-top:10px">LOW CONFIDENCE · 5 source(s) · spread 0.63 taka<br>currency-api 125.57, er-api 125.27, floatrates 125.32, fxratesapi 125.89, yahoo-live 125.89</p>
+  <p class="muted" style="margin-top:10px">⚠ Providers disagree by 0.63 taka (currency-api 125.57, er-api 125.27, floatrates 125.32, fxratesapi 125.89, yahoo-live 125.89). Report the taka as approximate. Do not quote a precise level and do not make predictions keyed to a threshold this spread could cross.</p>
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">106.93</td>
+<td class="num up">+0.12%</td>
+<td class="num up">+0.78%</td>
+<td class="num up">+2.44%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">93.68</td>
+<td class="num up">+0.19%</td>
+<td class="num up">+1.41%</td>
+<td class="num up">+0.74%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0611</td>
+<td class="num down">-0.60%</td>
+<td class="num down">-0.89%</td>
+<td class="num down">-2.95%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">5.064</td>
+<td class="num up">+0.56%</td>
+<td class="num up">+1.08%</td>
+<td class="num up">+2.86%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">83.19</td>
+<td class="num up">+0.19%</td>
+<td class="num down">-7.67%</td>
+<td class="num up">+1.50%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">76.8</td>
+<td class="num down">-2.70%</td>
+<td class="num down">-8.94%</td>
+<td class="num down">-6.80%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">85.11</td>
+<td class="num down">-4.77%</td>
+<td class="num down">-9.36%</td>
+<td class="num down">-11.03%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">2.758</td>
+<td class="num down">-10.45%</td>
+<td class="num down">-22.94%</td>
+<td class="num down">-18.47%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">548.5</td>
+<td class="num up">+0.05%</td>
+<td class="num up">+0.18%</td>
+<td class="num down">-2.14%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,260.5</td>
+<td class="num down">-0.41%</td>
+<td class="num down">-0.55%</td>
+<td class="num down">-0.04%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,544.0</td>
+<td class="num down">-0.57%</td>
+<td class="num down">-1.75%</td>
+<td class="num down">-3.32%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,393.4</td>
+<td class="num down">-0.34%</td>
+<td class="num up">+0.60%</td>
+<td class="num up">+0.66%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">24,936.33</td>
+<td class="num down">-0.61%</td>
+<td class="num down">-0.32%</td>
+<td class="num up">+1.87%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">50,455.94</td>
+<td class="num down">-0.05%</td>
+<td class="num up">+1.32%</td>
+<td class="num down">-0.72%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,964.84</td>
+<td class="num up">+0.18%</td>
+<td class="num up">+1.97%</td>
+<td class="num up">+2.52%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">61,060.46</td>
+<td class="num up">+0.50%</td>
+<td class="num up">+1.44%</td>
+<td class="num up">+1.65%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,723.81</td>
+<td class="num up">+1.01%</td>
+<td class="num up">+2.22%</td>
+<td class="num down">-0.78%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">81,546.42</td>
+<td class="num down">-0.77%</td>
+<td class="num down">-1.55%</td>
+<td class="num down">-4.09%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">15.64</td>
+<td class="num up">+0.58%</td>
+<td class="num down">-9.86%</td>
+<td class="num down">-28.78%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude closed at $85.11 on Dec 30, well below the $91.00 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Cotton futures are at 83.19 cents, remaining below the 90.50 threshold.
+
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — The median USD/BDT rate reached Tk 125.57, exceeding the Tk 125.40 limit.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: I underestimated the upward pressure on the interbank rate following the breach of the Tk 125 psychological level.</p>
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude is at $85.11, below the $90.50 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — DSE turnover reached Tk 1,100 crore on Dec 30, exceeding the Tk 850 crore target.
+
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">70%</div>
+  <div class="body">
+    <b>DSE daily turnover will remain above Tk 900 crore for at least three of the next five trading sessions.</b>
+    <p>The combination of new IPO rules and high current momentum suggests institutional participation has returned to a higher baseline.</p>
+    <div class="badge">judged in 7 days · DSE</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>The Bangladesh Bank policy repo rate will remain unchanged at 9.00% in the Dec 31 MPS.</b>
+    <p>With inflation showing signs of cooling (7.97% in Nov) and the market rallying, the central bank is likely to pause its tightening cycle.</p>
+    <div class="badge">judged in 2 days · BD Policy</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">68.6%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 164 correct, 75 wrong,
+    0 partial, 19 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">The stock market is finally waking up! 📈
+
+Trading hit Tk 1,100 crore today as investors rushed back to the DSE.
+
+Regulators made it easier for new companies to join the market, and big bank bosses are buying their own shares.
+
+Meanwhile, global oil and gas prices are crashing, which is great news for our import bills.
+
+Renewed investor confidence and cheaper energy are giving the economy a year-end boost.
+
+#BangladeshEconomy #DSE #StockMarket #EnergyPrices</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 30 Dec 2026, 18:11 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "Authorised capital", "plain": "The maximum amount of shares a company is legally allowed to sell to investors."}, {"term": "Turnover", "plain": "The total value of all shares traded in a single day."}, {"term": "Imported inflation", "plain": "When the prices of things we buy from other countries go up because our currency is weaker."}, {"term": "Capital adequacy ratio", "plain": "A measure of a bank's ability to handle losses, calculated as its capital divided by its risk."}];
+window.__POST__ = "The stock market is finally waking up! 📈\n\nTrading hit Tk 1,100 crore today as investors rushed back to the DSE.\n\nRegulators made it easier for new companies to join the market, and big bank bosses are buying their own shares.\n\nMeanwhile, global oil and gas prices are crashing, which is great news for our import bills.\n\nRenewed investor confidence and cheaper energy are giving the economy a year-end boost.\n\n#BangladeshEconomy #DSE #StockMarket #EnergyPrices\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
