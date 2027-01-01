@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Radar — 2027-01-01</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbfbfa; --surface:#fff; --ink:#12161f; --soft:#5b6577; --faint:#8b94a6;
+  --line:#e6e8ec; --accent:#0f766e; --accent-soft:#f0fdfa;
+  --up:#047857; --down:#be2d32; --hi:#fef9c3;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --surface:#161b23; --ink:#e8ecf2; --soft:#9aa4b5; --faint:#6c7789;
+    --line:#252c37; --accent:#2dd4bf; --accent-soft:#0d2b2a;
+    --up:#34d399; --down:#f87171; --hi:#3f3a1a;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.65; letter-spacing:-0.003em;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 96px}
+
+/* ---------- header ---------- */
+header{margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:31px;line-height:1.2;margin:6px 0 8px;letter-spacing:-0.02em}
+.meta{font-size:13.5px;color:var(--faint)}
+
+/* ---------- generic blocks ---------- */
+section{margin:38px 0}
+h2{
+  font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin:0 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)
+}
+h3{font-size:18.5px;line-height:1.35;margin:0 0 8px;letter-spacing:-0.01em}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px
+}
+
+/* ---------- hero / 60-second read ---------- */
+.hero{
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:24px 24px 20px;margin-bottom:14px
+}
+.hero .hook{font-size:22px;font-weight:700;line-height:1.32;margin:0 0 16px;letter-spacing:-0.02em}
+.flash{list-style:none;margin:0;padding:0;counter-reset:f}
+.flash li{
+  counter-increment:f;position:relative;padding:7px 0 7px 34px;
+  border-top:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:15.5px;line-height:1.5
+}
+.flash li::before{
+  content:counter(f);position:absolute;left:0;top:9px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;
+  display:grid;place-items:center
+}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:8px 12px;font-size:13.5px
+}
+.stat b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:700}
+
+/* ---------- stories ---------- */
+.story{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.rank{
+  font-size:15px;font-weight:700;color:var(--faint);border:1px solid var(--line);
+  border-radius:8px;height:30px;display:grid;place-items:center
+}
+.plain{
+  background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;margin:0 0 12px;font-size:15.5px;line-height:1.55
+}
+.plain b{
+  display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3px
+}
+.why{color:var(--soft);font-size:16px}
+.foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:center
+}
+.chip{
+  background:color-mix(in srgb,var(--chip) 13%,transparent);color:var(--chip);
+  border:1px solid color-mix(in srgb,var(--chip) 30%,transparent);
+  border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap
+}
+.tick{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--soft)}
+
+/* ---------- connections ---------- */
+.chain{
+  font-size:15.5px;line-height:1.7;background:var(--bg);border:1px dashed var(--line);
+  border-radius:10px;padding:14px 16px;margin:10px 0
+}
+.sowhat{border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.sowhat b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+
+/* ---------- teaching ---------- */
+.lesson{background:linear-gradient(180deg,var(--accent-soft),transparent 70%);border:1px solid var(--accent)}
+.lesson .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.quiz{
+  margin-top:14px;padding:12px 14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+.quiz b{color:var(--accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+/* ---------- jargon ---------- */
+.terms{display:grid;gap:12px}
+@media(min-width:620px){.terms{grid-template-columns:1fr 1fr}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term h4{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.term p{font-size:14.5px;line-height:1.55;color:var(--soft);margin:0 0 8px}
+.term .stick{
+  font-size:13.5px;background:var(--hi);color:var(--ink);
+  border-radius:7px;padding:7px 10px;display:block
+}
+.jargon{
+  border-bottom:2px dotted var(--accent);cursor:help;position:relative;
+  background:color-mix(in srgb,var(--accent) 7%,transparent)
+}
+.jargon:hover::after{
+  content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);z-index:20;
+  width:min(320px,78vw);background:var(--ink);color:var(--bg);font-size:13.5px;
+  line-height:1.5;font-weight:400;padding:10px 12px;border-radius:9px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);letter-spacing:0
+}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th{
+  text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:600}
+.down{color:var(--down);font-weight:600}
+.flat{color:var(--faint)}
+
+/* ---------- predictions ---------- */
+.pred{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pred:last-child{border-bottom:none}
+.conf{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+  border:2px solid var(--accent)
+}
+.pred .body{flex:1;min-width:0}
+.pred .body p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.badge{font-size:11.5px;color:var(--faint)}
+.res{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.res:last-child{border-bottom:none}
+
+/* ---------- post ---------- */
+.post{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.7
+}
+.copy{
+  margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit
+}
+.copy:active{transform:translateY(1px)}
+
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:14.5px;font-weight:600;padding:6px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .card,.hero,.term{break-inside:avoid}
+  .copy{display:none}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <div class="brand">60 SECOND FINANCE</div>
+  <h1>Friday, 01 January 2027</h1>
+  <div class="meta">165 stories from 24 sources ·
+    90 Bangladesh · 75 global ·
+    analysed by gemini_api</div>
+</header>
+
+<div class="hero">
+  <p class="hook">Bangladesh is paying back $1.50 for every $1.00 it borrows.</p>
+  <ol class="flash"><li>The country&#x27;s emergency dollar savings dropped because the central bank is selling dollars to pay for imports.</li><li>We are paying back our old debts much faster than we are getting new loans from abroad.</li><li>The central bank made it cheaper for banks to borrow money, hoping they will lend more to businesses.</li><li>The price of one US dollar in the official banking market is now over 125 Taka.</li><li>The central bank is telling banks to slow down their lending to private businesses.</li></ol>
+  <div class="stats"><div class="stat"><b>WTI Crude</b><span class="up">+5.91%</span></div><div class="stat"><b>VIX (volatility)</b><span class="up">+5.17%</span></div><div class="stat"><b>Brent Crude</b><span class="up">+3.79%</span></div></div>
+</div>
+
+<section>
+  <h2>The day in one read</h2>
+  <div class="card"><div class="prose"><p>Today was a day of structural tension, marking a difficult start to 2027. The dominant force is the &#x27;negative carry&#x27; in the nation&#x27;s external balance sheet; we are currently repaying $1.50 in foreign debt for every $1.00 we receive in new aid. This imbalance is the direct cause of reserves falling below the $29 billion BPM6 threshold, leaving the central bank with less ammunition to defend the Taka.</p><p>What changed today is the formal shift in monetary policy. By cutting the repo rate to 9.00% while simultaneously slashing the private sector credit growth target to 7%, Bangladesh Bank is attempting a delicate balancing act. It wants to lower the cost of funds for banks to protect their margins, but it is using administrative caps to prevent that cheaper money from flooding the market and worsening inflation.</p><p>Watch the $28.50 billion reserve level over the next week. If the net debt outflows continue at this pace while global oil prices stay above $90, the current interbank rate of Tk 125.24 will be impossible to maintain. The one number to track is the spread between the interbank and kerb market rates; if it widens beyond 2 Taka, a formal devaluation is likely imminent.</p></div></div>
+</section>
+
+
+<section>
+  <h2>Today's lesson</h2>
+  <article class="card lesson">
+    <div class="tag">Concept</div>
+    <h3>The Impossible Trinity</h3>
+    <div class="prose"><p>The Impossible Trinity is a theory stating that a country cannot have a fixed exchange rate, free capital movement, and an independent monetary policy all at once. It can only choose two. Bangladesh is currently struggling with this.</p><p>It wants to keep the Taka stable (Fixed Rate) and it needs to allow money to flow for trade (Capital Movement). However, by cutting the policy rate to 9.00% while US rates are rising to 5.2%, it is trying to have an &#x27;Independent Monetary Policy.&#x27; The result is that investors want to move money to the US for higher returns.</p><p>To stop the Taka from crashing, the central bank must sell its dollar reserves, which is why they just fell below $29 billion. You cannot lower your own interest rates while global rates rise without losing your reserves.</p></div>
+    <div class="quiz"><b>Test yourself</b>If Bangladesh Bank wants to stop its reserves from falling while global interest rates are rising, what must it do to its own domestic interest rates? (Answer: It must raise them to keep capital from leaving the country).</div>
+  </article>
+</section>
+
+<section>
+  <h2>The ten stories that mattered</h2>
+  
+<article class="card story">
+  <div class="rank">1</div>
+  <div>
+    <h3>Bangladesh&#x27;s foreign exchange reserves fell below the $29 billion mark to $28.56 billion.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s emergency dollar savings dropped because the central bank is selling dollars to pay for imports.</div>
+    <p class="why prose">Reserves fell to $28.56 billion under the BPM6 method, which is the IMF standard that excludes restricted assets to show a country&#x27;s true usable cash. This depletion reduces the import cover, meaning the country has less of a buffer to pay for essential goods like fuel and food if earnings drop.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/economy/banking/bangladeshs-forex-reserves-fall-below-29b-under-imfs-bpm6-method-1649036" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">2</div>
+  <div>
+    <h3>Bangladesh repaid $150 in foreign debt for every $100 received in new loans between July and November.</h3>
+    <div class="plain"><b>In plain English</b>We are paying back our old debts much faster than we are getting new loans from abroad.</div>
+    <p class="why prose">This negative net flow creates a liquidity crunch as the debt service ratio—the portion of income used to pay back principal and interest—is rising. When repayments exceed disbursements, the central bank must use its own reserves to fill the gap, putting immense pressure on the Taka.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0f766e">BD Macro</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxQdU01a08zaFBmX0d4NFFCU2NPSTluUHZvS3ZCeDRoMlliNWxfTTM1aGs3ZU5qNi1JQ3N2ZjZqVmRtbkR5cTJPR0lmRkRVX0IyM3pwWEdsUjUtcXhaQ1YzS3NUa245Y19YblBEdzRoV0xfbFFqM0ROTHlVcEUwbE9GLS1PaWs0QmIzZmNCTUFHa0ZtcXJEQ2VWaDNmMnNhUTZwWmhCWVNodlp2ajE4T0lpNnFB?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">3</div>
+  <div>
+    <h3>Bangladesh Bank cut the policy repo rate to 9.00% to stimulate economic growth.</h3>
+    <div class="plain"><b>In plain English</b>The central bank made it cheaper for banks to borrow money, hoping they will lend more to businesses.</div>
+    <p class="why prose">The policy repo rate is the benchmark interest rate the central bank charges commercial banks for short-term loans. Lowering it is a move toward monetary easing, intended to lower the cost of credit for manufacturers, though it risks fueling inflation if the money supply grows too fast.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>Daily Sun, Banglanews24</span>
+      
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">4</div>
+  <div>
+    <h3>The interbank USD/BDT exchange rate reached a median of Tk 125.24.</h3>
+    <div class="plain"><b>In plain English</b>The price of one US dollar in the official banking market is now over 125 Taka.</div>
+    <p class="why prose">The interbank rate is the price at which commercial banks trade currency with each other. A higher rate increases the cost of imported raw materials for the RMG sector and feeds directly into domestic inflation for consumer goods.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#047857">FX</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Daily Star</span>
+      <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOS0o1UllpblJBRzJINFM3T0N4YkNwYjItanROZHVIc3pCVGttQmhvMVJFencxLXV1aElTczQtNjZkTUJaakpYSkJqV09TeXVJSWlGeUlYdVlOTzBwd1Zlc21WVHBWeF83MUlMR0RTUzVjWlJPTFBhSUN2RzlxY1Jpd1RYMzVIS3ZDREdScG9Lekt4WEJGNUdZUXdtTnpiM3VX?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">5</div>
+  <div>
+    <h3>Bangladesh Bank slashed the private sector credit growth target to 7%.</h3>
+    <div class="plain"><b>In plain English</b>The central bank is telling banks to slow down their lending to private businesses.</div>
+    <p class="why prose">This is a form of quantitative tightening. Even though the central bank lowered interest rates, it is simultaneously restricting the total volume of new loans allowed, which may starve small and medium enterprises of necessary working capital.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>hits Bangladesh directly</span>
+      <span>The Business Standard</span>
+      <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOYl9xUVg1OUhaM09oQXZLdlFUSml1dGM3eU1oMHlBT2ZrQmJVdkdfeV9ucVkycVNBdDNEYUNQeWwyUFpfVjJMaXh6b2NzV2gxMmw0WTBwemJRODBWUUp1bzFzWVlVTTV6N01KVzRUak1KWjltdTMySWpLcmx4T3ZvaXNmMmxFaDhkQ0FDdXhPb0ZxVFRvSlBnYl90ekV2T3J3MmlBV21kVUNXRWRsYnhfcmRMUXJuUQ?oc=5" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">6</div>
+  <div>
+    <h3>Brent crude prices jumped 3.79% to settle at $90.33 per barrel.</h3>
+    <div class="plain"><b>In plain English</b>Global oil prices rose sharply, which will make it more expensive for Bangladesh to generate power.</div>
+    <p class="why prose">Brent is the international benchmark for oil prices. As Bangladesh imports nearly all its fuel, a price surge widens the trade deficit and increases the government&#x27;s subsidy bill for electricity and transport.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#a16207">Commodities</span><span class="tick">BZ=F</span>
+      <span>hits Bangladesh directly</span>
+      <span>Global Market Data</span>
+      
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">7</div>
+  <div>
+    <h3>The US 10-Year Treasury yield rose to 5.2%, signaling tighter global liquidity.</h3>
+    <div class="plain"><b>In plain English</b>Interest rates in the US are rising, making it more attractive for investors to keep their money there instead of in countries like Bangladesh.</div>
+    <p class="why prose">The 10-year yield is the global risk-free rate. When it rises, capital tends to flow out of emerging markets toward the US, putting further downward pressure on the Taka and making international borrowing more expensive for the government.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#0e7490">Global Macro</span><span class="tick">US10Y</span>
+      <span>reaches Bangladesh indirectly</span>
+      <span>Global Market Data</span>
+      
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">8</div>
+  <div>
+    <h3>Chattogram Port handled a record 3.5 million TEUs in 2026.</h3>
+    <div class="plain"><b>In plain English</b>The country&#x27;s main seaport moved more shipping containers than ever before.</div>
+    <p class="why prose">TEU stands for Twenty-foot Equivalent Unit, a standard measure of container volume. While record volumes suggest resilient trade, the revenue surplus grew 67% due to tariff hikes, indicating that the cost of doing business through the port is rising for exporters.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#c2410c">Energy</span>
+      <span>hits Bangladesh directly</span>
+      <span>tbsnews.net</span>
+      <a href="https://www.tbsnews.net/economy/ctg-port-handles-record-35m-teus-revenue-surplus-jumps-67-1648851" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">9</div>
+  <div>
+    <h3>NBR launched an AI-powered system to accelerate cargo clearance at ports.</h3>
+    <div class="plain"><b>In plain English</b>The tax office is using artificial intelligence to scan and clear shipping containers faster.</div>
+    <p class="why prose">Automated profiling reduces the time goods spend sitting in the port, which lowers logistics costs. For RMG exporters, faster clearance means quicker turnaround times for international orders and better cash flow management.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#7c3aed">BD Policy</span>
+      <span>background context</span>
+      <span>thedailystar.net</span>
+      <a href="https://www.thedailystar.net/business/news/nbr-rolls-out-ai-powered-system-speed-cargo-clearance-4375221" target="_blank" rel="noopener">read the story →</a>
+    </div>
+  </div>
+</article>
+<article class="card story">
+  <div class="rank">10</div>
+  <div>
+    <h3>International cotton futures remained stable at 84.32 cents per pound.</h3>
+    <div class="plain"><b>In plain English</b>The price of the main raw material for clothes is holding steady, which is good for factory profits.</div>
+    <p class="why prose">Cotton is the primary input cost for Bangladesh&#x27;s garment industry. Stable prices allow manufacturers to maintain their gross margins—the difference between sales revenue and the cost of making goods—amid rising energy and labor costs.</p>
+    <div class="foot">
+      <span class="chip" style="--chip:#a16207">Commodities</span><span class="tick">CT=F</span>
+      <span>hits Bangladesh directly</span>
+      <span>Global Market Data</span>
+      
+    </div>
+  </div>
+</article>
+</section>
+
+<section>
+  <h2>How they connect</h2>
+  
+<article class="card">
+  <h3>The Reserve-Debt Feedback Loop</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#2</span><span class="chip" style="--chip:#475569">#4</span><span>strong link</span>
+  </div>
+  <div class="chain prose">Negative net debt flow ($150 out vs $100 in) → Central bank sells reserves to meet obligations → BPM6 reserves fall below $29b → Market anticipates further scarcity → Interbank Taka depreciates to 125.24.</div>
+  <div class="sowhat prose"><b>So what</b>Investors should expect continued Taka weakness as the country is currently a net exporter of capital to its creditors.</div>
+</article>
+<article class="card">
+  <h3>Monetary Policy Contradiction</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#3</span><span class="chip" style="--chip:#475569">#5</span><span>plausible link</span>
+  </div>
+  <div class="chain prose">Policy repo rate cut to 9% to lower borrowing costs → Private sector credit target simultaneously cut to 7% → Banks have cheaper money but are legally restricted from lending it out.</div>
+  <div class="sowhat prose"><b>So what</b>This &#x27;push-pull&#x27; dynamic suggests the central bank is trying to support bank profitability without letting inflation spiral, likely resulting in stagnant credit for most businesses.</div>
+</article>
+<article class="card">
+  <h3>Global Yield Squeeze</h3>
+  <div class="foot" style="margin:0 0 10px;padding:0;border:none">
+    <span class="chip" style="--chip:#475569">#1</span><span class="chip" style="--chip:#475569">#7</span><span>strong link</span>
+  </div>
+  <div class="chain prose">US 10Y Treasury yield hits 5.2% → Global investors move funds to US assets → Pressure on emerging market currencies → Bangladesh Bank must defend the Taka → Further depletion of foreign exchange reserves.</div>
+  <div class="sowhat prose"><b>So what</b>External pressure from the US Federal Reserve&#x27;s &#x27;higher-for-longer&#x27; stance is directly draining Bangladesh&#x27;s domestic dollar liquidity.</div>
+</article>
+</section>
+
+
+<section>
+  <h2>Jargon decoder</h2>
+  <p style="font-size:14.5px;color:var(--faint);margin:-4px 0 16px">
+    These terms appear in today's brief. Hover any dotted word above to see its
+    meaning without scrolling back.
+  </p>
+  <div class="terms">
+<div class="term">
+  <h4>BPM6</h4>
+  <p>The IMF&#x27;s standard way of counting a country&#x27;s dollar reserves, excluding money that is already &#x27;tied up&#x27; or pledged.</p>
+  <p>Reserves fell below $29 billion specifically under this strict measurement, which is what the IMF monitors for loan conditions.</p><span class="stick">Think of it as your &#x27;available balance&#x27; rather than your &#x27;total balance&#x27;—it’s the cash you can actually spend today.</span>
+</div>
+<div class="term">
+  <h4>Policy Repo Rate</h4>
+  <p>The interest rate at which the central bank lends money to commercial banks.</p>
+  <p>Bangladesh Bank cut this rate to 9.00% to try and lower the overall cost of borrowing in the economy.</p><span class="stick">It is the &#x27;master switch&#x27; for all other interest rates in the country.</span>
+</div>
+<div class="term">
+  <h4>Debt Service Ratio</h4>
+  <p>The percentage of a country&#x27;s export earnings or new loans that goes toward paying back old debt.</p>
+  <p>The ratio is currently unhealthy, with $150 going out for every $100 coming in.</p><span class="stick">If you spend more on your credit card bill than you earn in your paycheck, you are in a debt trap.</span>
+</div>
+<div class="term">
+  <h4>TEU</h4>
+  <p>A &#x27;Twenty-foot Equivalent Unit,&#x27; which is the standard size of one shipping container.</p>
+  <p>Chattogram Port hit a record 3.5 million TEUs, showing that the physical volume of trade is still high.</p><span class="stick">It is the &#x27;unit of account&#x27; for global trade—more TEUs means more goods are moving.</span>
+</div></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="card"><p>DSE data was unavailable today: HTTPError: 410 Client Error: Gone for url: https://www.dsebd.org/latest_share_price_scroll_by_ltp.php</p></div>
+  
+<div class="card">
+  <h3 style="margin-bottom:8px">USD/BDT — the taka</h3>
+  <div style="font-size:2rem;font-weight:650;line-height:1.1">Tk 125.24</div>
+  <div style="margin-top:6px"><span class="down">-0.17%</span> <span class="muted">since 2026-12-31</span></div>
+  <p class="muted" style="margin-top:10px">verified across 5 sources · spread 0.45 taka<br>currency-api 125.24, er-api 125.25, floatrates 125.52, fxratesapi 125.08, yahoo-live 125.07</p>
+  
+</div>
+  
+<div class="card">
+  <h3 style="margin-bottom:14px">Global markets</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Instrument</th><th class="num">Last</th><th class="num">1 day</th>
+    <th class="num">1 week</th><th class="num">1 month</th></tr></thead>
+    <tbody>
+<tr><td>US Dollar Index</td>
+<td class="num">107.44</td>
+<td class="num up">+0.41%</td>
+<td class="num up">+1.01%</td>
+<td class="num up">+2.60%</td></tr>
+<tr><td>USD/INR</td>
+<td class="num">93.56</td>
+<td class="num down">-0.13%</td>
+<td class="num up">+0.76%</td>
+<td class="num up">+1.39%</td></tr>
+<tr><td>EUR/USD</td>
+<td class="num">1.0552</td>
+<td class="num down">-0.43%</td>
+<td class="num down">-1.15%</td>
+<td class="num down">-3.04%</td></tr>
+<tr><td>US 10Y Treasury</td>
+<td class="num">5.2</td>
+<td class="num up">+2.85%</td>
+<td class="num up">+3.42%</td>
+<td class="num up">+5.63%</td></tr>
+<tr><td>Cotton</td>
+<td class="num">84.32</td>
+<td class="num down">-0.22%</td>
+<td class="num down">-5.74%</td>
+<td class="num down">-2.44%</td></tr>
+<tr><td>WTI Crude</td>
+<td class="num">80.87</td>
+<td class="num up">+5.91%</td>
+<td class="num down">-0.52%</td>
+<td class="num down">-6.41%</td></tr>
+<tr><td>Brent Crude</td>
+<td class="num">90.33</td>
+<td class="num up">+3.79%</td>
+<td class="num down">-0.35%</td>
+<td class="num down">-4.71%</td></tr>
+<tr><td>Natural Gas</td>
+<td class="num">2.689</td>
+<td class="num down">-2.15%</td>
+<td class="num down">-24.10%</td>
+<td class="num down">-22.84%</td></tr>
+<tr><td>Wheat</td>
+<td class="num">547.75</td>
+<td class="num down">-0.59%</td>
+<td class="num down">-0.99%</td>
+<td class="num down">-2.97%</td></tr>
+<tr><td>Soybeans</td>
+<td class="num">1,278.5</td>
+<td class="num up">+0.97%</td>
+<td class="num down">-0.49%</td>
+<td class="num up">+0.59%</td></tr>
+<tr><td>Gold</td>
+<td class="num">3,596.7</td>
+<td class="num up">+1.79%</td>
+<td class="num down">-0.61%</td>
+<td class="num down">-0.85%</td></tr>
+<tr><td>S&amp;P 500</td>
+<td class="num">7,265.61</td>
+<td class="num down">-0.90%</td>
+<td class="num down">-1.53%</td>
+<td class="num down">-1.87%</td></tr>
+<tr><td>Nasdaq Composite</td>
+<td class="num">24,493.17</td>
+<td class="num down">-0.96%</td>
+<td class="num down">-2.14%</td>
+<td class="num down">-1.24%</td></tr>
+<tr><td>Dow Jones</td>
+<td class="num">49,520.78</td>
+<td class="num down">-0.88%</td>
+<td class="num down">-1.17%</td>
+<td class="num down">-2.78%</td></tr>
+<tr><td>FTSE 100</td>
+<td class="num">10,960.3</td>
+<td class="num up">+0.11%</td>
+<td class="num up">+1.46%</td>
+<td class="num up">+2.48%</td></tr>
+<tr><td>Nikkei 225</td>
+<td class="num">61,060.46</td>
+<td class="num up">+0.50%</td>
+<td class="num up">+1.44%</td>
+<td class="num up">+1.65%</td></tr>
+<tr><td>Hang Seng</td>
+<td class="num">22,773.48</td>
+<td class="num up">+0.22%</td>
+<td class="num up">+0.80%</td>
+<td class="num down">-0.56%</td></tr>
+<tr><td>BSE Sensex</td>
+<td class="num">82,228.83</td>
+<td class="num down">-0.02%</td>
+<td class="num up">+0.06%</td>
+<td class="num down">-2.67%</td></tr>
+<tr><td>VIX (volatility)</td>
+<td class="num">17.69</td>
+<td class="num up">+5.17%</td>
+<td class="num up">+12.82%</td>
+<td class="num down">-8.15%</td></tr></tbody>
+  </table></div>
+</div>
+</section>
+
+<section>
+  <h2>Predictions</h2>
+  <div class="card"><h3>How yesterday's calls turned out</h3>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude settled at $90.33 on Jan 1, which is below the $93.00 threshold.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The US 10-Year Treasury yield rose to 5.2% on Jan 1, remaining well above the 4.85% floor.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — Brent crude closed at $90.33 on Jan 1, staying below the $91.50 cap.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — International cotton futures settled at 84.32 cents on Jan 1, below the 90.00 cents limit.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The policy repo rate was set at 9.00% in the Dec 31 MPS, matching the prediction.
+
+</div></div>
+<div class="res"><div>✅</div>
+<div><b>CORRECT</b> — The median USD/BDT rate is Tk 125.24 on Jan 1, staying below the Tk 125.50 threshold.
+
+</div></div>
+<div class="res"><div>❌</div>
+<div><b>WRONG</b> — Bangladesh Bank cut the policy rate to 9.00% instead of raising it by 25 basis points.
+<p style="margin:5px 0 0;font-size:14px;color:var(--soft)">Lesson: I overestimated the central bank&#x27;s commitment to inflation targeting over growth support.</p>
+</div></div></div><div class="card"><h3>Calls made today</h3>
+<div class="pred">
+  <div class="conf">75%</div>
+  <div class="body">
+    <b>The corroborated median USD/BDT exchange rate will exceed Tk 125.80 by January 8.</b>
+    <p>Persistent debt repayment outflows and falling reserves will force the central bank to allow the interbank rate to drift higher.</p>
+    <div class="badge">judged in 7 days · FX</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">65%</div>
+  <div class="body">
+    <b>Brent crude futures will settle above $92.50 per barrel at least once before January 8.</b>
+    <p>The 3.79% single-day jump to $90.33 indicates strong upward momentum and renewed global supply concerns.</p>
+    <div class="badge">judged in 7 days · Commodities</div>
+  </div>
+</div>
+<div class="pred">
+  <div class="conf">80%</div>
+  <div class="body">
+    <b>Bangladesh&#x27;s BPM6 reserves will fall below $28.30 billion in the next official weekly report.</b>
+    <p>The current $150:$100 debt repayment ratio is unsustainable and will require further reserve drawdowns.</p>
+    <div class="badge">judged in 7 days · BD Macro</div>
+  </div>
+</div></div>
+<div class="card" style="text-align:center">
+  <div style="font-size:34px;font-weight:700;color:var(--accent)">68.7%</div>
+  <div style="font-size:13.5px;color:var(--faint)">
+    hit rate · 171 correct, 78 wrong,
+    0 partial, 15 still open
+  </div>
+</div>
+</section>
+
+
+<section>
+  <h2>Ready to post</h2>
+  <div class="post">Bangladesh is paying back $1.50 for every $1.00 it borrows.
+
+Our dollar reserves just fell below $29 billion.
+We are paying off old debts faster than new loans arrive.
+The central bank cut interest rates to help businesses,
+but rising global oil prices are making everything more expensive.
+
+Debt costs and rising oil prices are draining our dollar savings as 2027 begins.
+
+#BangladeshEconomy #Forex #Banking #Finance</div>
+  <button class="copy" id="copyPost">Copy post</button>
+</section>
+
+<footer>
+  Finance Radar · generated 01 Jan 2027, 21:59 ·
+  Not investment advice. Every figure should be checked against the original
+  source before you act on it.
+</footer>
+
+</div>
+<script>
+window.__JARGON__ = [{"term": "BPM6", "plain": "The IMF's standard way of counting a country's dollar reserves, excluding money that is already 'tied up' or pledged."}, {"term": "Policy Repo Rate", "plain": "The interest rate at which the central bank lends money to commercial banks."}, {"term": "Debt Service Ratio", "plain": "The percentage of a country's export earnings or new loans that goes toward paying back old debt."}, {"term": "TEU", "plain": "A 'Twenty-foot Equivalent Unit,' which is the standard size of one shipping container."}];
+window.__POST__ = "Bangladesh is paying back $1.50 for every $1.00 it borrows.\n\nOur dollar reserves just fell below $29 billion.\nWe are paying off old debts faster than new loans arrive.\nThe central bank cut interest rates to help businesses,\nbut rising global oil prices are making everything more expensive.\n\nDebt costs and rising oil prices are draining our dollar savings as 2027 begins.\n\n#BangladeshEconomy #Forex #Banking #Finance\n";
+
+// Turn every term in the decoder into a hoverable definition wherever it
+// appears in the prose. Walks text nodes so we never break existing markup.
+(function(){
+  var terms = window.__JARGON__ || [];
+  if(!terms.length) return;
+  terms.sort(function(a,b){return b.term.length - a.term.length;});
+  var used = {};
+  terms.forEach(function(t){ used[t.term.toLowerCase()] = 0; });
+
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  document.querySelectorAll('.prose').forEach(function(root){
+    terms.forEach(function(t){
+      var key = t.term.toLowerCase();
+      if(used[key] >= 2) return;                     // avoid peppering the page
+      var re = new RegExp('\\b(' + esc(t.term) + ')\\b','i');
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [], n;
+      while((n = walker.nextNode())) nodes.push(n);
+      for(var i=0;i<nodes.length;i++){
+        var node = nodes[i];
+        if(node.parentNode.closest('.jargon')) continue;
+        var m = node.nodeValue.match(re);
+        if(!m) continue;
+        var idx = m.index;
+        var after = node.splitText(idx);
+        after.nodeValue = after.nodeValue.substring(m[0].length);
+        var span = document.createElement('span');
+        span.className = 'jargon';
+        span.setAttribute('data-def', t.plain);
+        span.textContent = m[0];
+        node.parentNode.insertBefore(span, after);
+        used[key]++;
+        break;
+      }
+    });
+  });
+
+  var btn = document.getElementById('copyPost');
+  if(btn){
+    btn.addEventListener('click', function(){
+      navigator.clipboard.writeText(window.__POST__ || '').then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+
+</script>
+</body></html>
